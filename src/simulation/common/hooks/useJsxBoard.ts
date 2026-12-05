@@ -32,9 +32,12 @@ type BoardInternals = {
 /**
  * Hook papan JSXGraph untuk semua simulasi.
  * - Sebar `boardProps` ke <div> papan.
- * - Saat ukuran kontainer berubah (putar layar, layar penuh), skala dan titik
- *   tengah dipertahankan sehingga grafik tidak melompat, dan seluruh kanvas
- *   (termasuk grid dan sumbu) diperluas sampai tepi kontainer.
+ * - Saat ukuran kontainer berubah (putar layar, ubah ukuran jendela), skala dan
+ *   titik tengah dipertahankan sehingga grafik tidak melompat, dan seluruh
+ *   kanvas (termasuk grid dan sumbu) diperluas sampai tepi kontainer.
+ * - Saat masuk/keluar layar penuh (kelas `.is-fs` pada `.sim`), skala ikut
+ *   dibesarkan/dikecilkan sebanding ukuran kontainer: isi yang tadi terlihat
+ *   tetap terlihat, hanya lebih besar, bukan area kosong yang makin luas.
  */
 export function useJsxBoard({
   boundingBox,
@@ -84,6 +87,11 @@ export function useJsxBoard({
       h: containerRef.current?.clientHeight ?? 0,
     };
 
+    /** Apakah simulasi sedang dalam mode layar penuh (kelas dipasang SimulationShell). */
+    const isFullscreen = () =>
+      !!containerRef.current?.closest(".sim")?.classList.contains("is-fs");
+    let lastFs = isFullscreen();
+
     /** Samakan kanvas dengan ukuran kontainer saat ini. */
     const sync = () => {
       const el = containerRef.current;
@@ -103,8 +111,18 @@ export function useJsxBoard({
       const spanX = bb[2] - bb[0];
       const spanY = bb[1] - bb[3];
       // Skala (piksel per satuan) sebelum ukuran berubah.
-      const ux = last.w > 0 && spanX > 0 ? last.w / spanX : 0;
-      const uy = last.h > 0 && spanY > 0 ? last.h / spanY : 0;
+      let ux = last.w > 0 && spanX > 0 ? last.w / spanX : 0;
+      let uy = last.h > 0 && spanY > 0 ? last.h / spanY : 0;
+
+      // Ganti mode layar penuh: skala ikut ukuran kontainer (rasio sumbu tetap
+      // karena kedua sumbu dikali faktor yang sama).
+      const fs = isFullscreen();
+      if (fs !== lastFs && last.w > 0 && last.h > 0) {
+        const fit = Math.min(w / last.w, h / last.h);
+        ux *= fit;
+        uy *= fit;
+      }
+      lastFs = fs;
 
       board.resizeContainer(w, h, true, true);
       // Jangan bergantung pada arti parameter resizeContainer: pastikan ukuran
@@ -113,7 +131,8 @@ export function useJsxBoard({
       internals.canvasHeight = h;
       internals.renderer?.resize?.(w, h);
 
-      if (ux > 0 && uy > 0) {
+      const badBox = bb.some((n) => !Number.isFinite(n));
+      if (ux > 0 && uy > 0 && !badBox) {
         const cx = (bb[0] + bb[2]) / 2;
         const cy = (bb[1] + bb[3]) / 2;
         board.setBoundingBox(
@@ -121,6 +140,10 @@ export function useJsxBoard({
           // Hormati kunci rasio yang sedang aktif (bisa diubah simulasi).
           internals.keepaspectratio ?? aspectRef.current,
         );
+      } else {
+        // Papan dibuat saat kontainer belum punya ukuran: skala 0 atau kotak
+        // batas rusak, sehingga papan tampak kosong. Pulihkan ke kotak awal.
+        board.setBoundingBox(boxRef.current, internals.keepaspectratio ?? aspectRef.current);
       }
       last = { w, h };
       if (internals.fullUpdate) internals.fullUpdate();
@@ -140,6 +163,11 @@ export function useJsxBoard({
         raf = requestAnimationFrame(sync);
       });
     };
+    // Pengaman: tata letak (CSS, font) bisa mapan setelah papan dibuat. Sinkronkan
+    // ulang agar papan tidak tinggal kosong atau berukuran salah.
+    settle();
+    const fontsReady = document.fonts?.ready;
+    if (fontsReady) void fontsReady.then(settle);
     document.addEventListener("fullscreenchange", settle);
     document.addEventListener("webkitfullscreenchange", settle);
     window.addEventListener("resize", settle);

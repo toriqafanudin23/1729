@@ -92,7 +92,7 @@ const colors = {
   H: "#a8392f",
   euler: "#c28a00",
   muted: "#73726c",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 const CENTERS: CenterKey[] = ["G", "I", "O", "H"];
@@ -348,11 +348,11 @@ export function TriangleCentersSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = create(
       "axis",
@@ -363,7 +363,7 @@ export function TriangleCentersSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as AxisEl;
@@ -376,7 +376,7 @@ export function TriangleCentersSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as AxisEl;
@@ -710,11 +710,11 @@ export function TriangleCentersSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: colors[key],
           layer: 8,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
           ...base,
         },
       );
@@ -737,7 +737,7 @@ export function TriangleCentersSimulation() {
         strokeColor: color,
         layer: 8,
         cssStyle:
-          "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+          "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         ...base,
       });
     const unit = (from: Pt, to: Pt) => {
@@ -1136,6 +1136,7 @@ export function TriangleCentersSimulation() {
   return (
     <SimulationShell
       title="Simulasi titik istimewa segitiga"
+      className="sim--roomy"
       onReset={() => applyVerts(initialVerts)}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -1283,7 +1284,7 @@ export function TriangleCentersSimulation() {
           </SimSection>
 
           <SimSection title="Hasil">
-            <p className="sim-callout" role="status" style={{ marginTop: 0 }}>
+            <p className="sim-callout u-mt-0" role="status">
               {resultText}
             </p>
             <ul className="sim-rows" aria-live="polite">
@@ -1371,13 +1372,13 @@ export function TriangleCentersSimulation() {
               <details className="sim-guide" open>
                 <summary>Rumus dengan nilai saat ini</summary>
                 {formulas.map((tex, i) => (
-                  <div key={i} className="sim-wrap" style={{ overflowX: "auto" }}>
+                  <div key={i} className="sim-wrap u-overflow-x-auto">
                     <SimMath tex={tex} />
                   </div>
                 ))}
               </details>
               {info.steps.length > 0 && (
-                <details className="sim-guide" style={{ marginTop: 6 }}>
+                <details className="sim-guide u-mt-6">
                   <summary>Langkah menggambar dengan jangka</summary>
                   <ol style={{ margin: "4px 0 0", paddingLeft: 18 }}>
                     {info.steps.map((step) => (
@@ -1394,13 +1395,13 @@ export function TriangleCentersSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: focus === "all" ? colors.euler : colors[focus] }}>
               {info.title}:{" "}
             </strong>
             {info.definition}
           </p>
-          <p style={{ margin: 0 }}>{info.property}</p>
+          <p className="u-m0">{info.property}</p>
         </>
       }
     />

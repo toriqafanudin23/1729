@@ -1,0 +1,186 @@
+/* ------------------------------------------------------------ Buttons --- */
+
+.lk .lk-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.lk .lk-btn--solid {
+  background: var(--ink);
+  color: var(--color-white);
+}
+.lk .lk-btn--solid:hover {
+  background: var(--color-ink-soft);
+}
+.lk .lk-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.lk .lk-btn--ghost:hover {
+  border-color: var(--ink);
+}
+.lk .lk-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: var(--text-sm);
+}
+
+.lk-btn:focus-visible,
+.lk-chip:focus-visible,
+.lk-card__go:focus-visible,
+.lk-demo__again:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------- Hero --- */
+
+.lk-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(40px, 8vw, 104px) 0 clamp(48px, 7vw, 96px);
+}
+
+/* kertas grafik yang memudar */
+.lk-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.6;
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 72% 40%, black 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 70% 75% at 72% 40%, black 0%, transparent 78%);
+  pointer-events: none;
+}
+.lk-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+}
+.lk-hero h1 {
+  margin: 18px 0 22px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(36px, 5.4vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lk-lead {
+  max-width: 34em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: var(--text);
+}
+.lk-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.lk-cta--center {
+  justify-content: center;
+}
+
+.lk-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.lk-stats dt {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--mute);
+}
+.lk-stats dd {
+  font-family: var(--serif);
+  font-size: var(--text-3xl);
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* animasi deret Fourier di hero */
+.lk-hero__demo {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+  margin: 0;
+}
+.lk-wave {
+  position: relative;
+  aspect-ratio: 1.3;
+  min-height: 260px;
+  max-height: 380px;
+  /* tepi memudar ke latar, tanpa kotak atau garis pinggir */
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, black 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, black 55%, transparent 100%);
+}
+.lk-wave__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .lk-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .lk-hero__demo {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+
+@keyframes lk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lk-hero__copy > * {
+    animation: lk-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .lk-hero__copy > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .lk-hero__copy > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .lk-hero__copy > *:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .lk-hero__copy > *:nth-child(5) {
+    animation-delay: 0.32s;
+  }
+  .lk-hero__demo {
+    animation: lk-rise 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+}

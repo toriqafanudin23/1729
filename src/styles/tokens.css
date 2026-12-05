@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Design token — satu-satunya sumber kebenaran untuk warna dan font.
+   Ubah nilai di sini, seluruh situs ikut berubah.
+
+   1) @theme static  : nama resmi Tailwind v4 (--color-*, --font-*). Otomatis
+                       menghasilkan utility seperti bg-paper, text-ink, font-serif.
+   2) :root          : nama pendek lama (--ink, --line, --serif, dst.) sebagai
+                       alias, supaya ribuan var(--ink) di CSS lama tetap jalan
+                       tanpa perlu diganti sekaligus.
+   ========================================================================== */
+
+@theme static {
+  /* Teks */
+  --color-ink: #141413;
+  --color-body: #3d3d3a;
+  --color-mute: #73726c;
+  --color-soft: #9c9a92;
+
+  /* Garis */
+  --color-line: #e8e6dc;
+  --color-line-strong: #d6d4c9;
+
+  /* Permukaan */
+  --color-paper: #faf9f5;
+  --color-wash: #f5f4ed;
+
+  /* Aksen terakota */
+  --color-accent: #c6613f;
+  --color-accent-strong: #ae5630;
+  --color-accent-soft: #fbeee8;
+
+  /* Peringatan / catatan Materi (amber) */
+  --color-warn: #92400e;
+  --color-warn-bg: #fffbeb;
+  --color-warn-line: #fde68a;
+  --color-amber: #b7791f;
+
+  /* Lencana CP (ungu) */
+  --color-violet-bg: #f0eef5;
+  --color-violet-line: #d3d1e3;
+  --color-violet-ink: #4f4c7a;
+
+  /* Netral tambahan */
+  --color-white: #ffffff;
+  --color-ink-soft: #30302e;
+  --color-slate: #5e5d59;
+  --color-oat: #f0eee6;
+  --color-clay: #d97757;
+  --color-green: #5e7347;
+
+  /* Palet grafik (sama dengan objek C di slides/common/core.tsx; ubah keduanya bersamaan) */
+  --color-blue: #4a7aa8;
+  --color-violet: #7a76a8;
+  --color-red: #a8392f;
+
+  /* Umpan balik (selalu disertai ikon) */
+  --color-ok: #4f7a3a;
+  --color-ok-bg: #f1f4e8;
+  --color-ok-line: #d3dcbb;
+  --color-bad: #9f3a30;
+  --color-bad-bg: #fbefec;
+  --color-bad-line: #efcfc8;
+
+  /* Skala tipografi (UI; ukuran slide presentasi dan judul fluid tidak ikut) */
+  --text-xs: 12px; /* label, caption, catatan */
+  --text-sm: 14px; /* teks UI, tombol, isian */
+  --text-base: 16px; /* paragraf */
+  --text-lg: 18px; /* sub-judul, lead */
+  --text-xl: 22px; /* judul kecil */
+  --text-2xl: 24px; /* judul kartu (serif) */
+  --text-3xl: 32px; /* angka besar, judul kartu katalog */
+
+  /* Skala radius (lingkaran 50% tetap ditulis 50%) */
+  --radius-xs: 3px; /* batang tipis, penanda */
+  --radius-sm: 6px; /* chip, kode */
+  --radius-md: 10px; /* tombol, isian, kartu kecil */
+  --radius-lg: 14px; /* kartu, panel */
+  --radius-xl: 24px; /* kartu besar (layar memuat) */
+  --radius-full: 999px; /* pil */
+
+  /* Lapisan z-index. Urutan angka = urutan tumpukan; jangan ubah tanpa cek.
+     1–9: lapisan lokal di dalam satu panggung/kartu (simulasi, Bangun Ruang). */
+  --z-base: 1; /* isi di atas latar dekoratif */
+  --z-raised: 2; /* overlay, judul model, bagian lengket */
+  --z-float: 3; /* tombol melayang, transport */
+  --z-cover: 4; /* status muat/galat */
+  --z-panel: 5; /* panel simulasi layar penuh */
+  --z-bar: 6; /* bilah atas simulasi */
+  --z-popover: 8; /* popover pengaturan */
+  --z-note: 9; /* catatan Bagikan */
+  --z-sticky: 10; /* bilah menempel: keranjang, skor */
+  --z-fixed: 40; /* bilah tetap dan laci toko: keluar slide, bilah bab, drawer toko */
+  --z-drawer: 90; /* laci Materi (di bawah header) */
+  --z-header: 100; /* header situs, navigasi JSXGraph */
+  --z-tip: 110; /* tip pasang aplikasi di bawah header */
+  --z-modal: 1000; /* layar penuh dan penutup */
+  --z-toast: 10000; /* layar memuat aplikasi */
+
+  /* Breakpoint baku. CSS biasa tidak bisa var() di dalam @media, jadi
+     tulis angkanya langsung: ponsel max-width: 560px, tablet max-width: 860px,
+     desktop max-width: 1120px (kebalikannya min-width: 561px / 861px / 1121px). */
+  --breakpoint-sm: 560px;
+  --breakpoint-md: 860px;
+  --breakpoint-lg: 1120px;
+
+  /* Font */
+  --font-sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Newsreader", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  /* Alias nama lama -> token resmi */
+  --ink: var(--color-ink);
+  --text: var(--color-body);
+  --mute: var(--color-mute);
+  --soft: var(--color-soft);
+  --line: var(--color-line);
+  --line-strong: var(--color-line-strong);
+  --paper: var(--color-paper);
+  --wash: var(--color-wash);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-strong);
+  --accent-soft: var(--color-accent-soft);
+
+  --ok: var(--color-ok);
+  --ok-bg: var(--color-ok-bg);
+  --ok-line: var(--color-ok-line);
+  --bad: var(--color-bad);
+  --bad-bg: var(--color-bad-bg);
+  --bad-line: var(--color-bad-line);
+
+  --sans: var(--font-sans);
+  --serif: var(--font-serif);
+  --mono: var(--font-mono);
+
+  /* Tata letak */
+  --max: 1120px;
+  --header-h: 56px; /* tinggi header situs; bilah menempel di bawahnya wajib pakai ini */
+}

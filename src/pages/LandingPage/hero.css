@@ -1,0 +1,197 @@
+/* ------------------------------------------------------------ Buttons --- */
+
+.lp .lp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.lp .lp-btn--solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-white);
+}
+.lp .lp-btn--solid:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.lp .lp-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.lp .lp-btn--ghost:hover {
+  border-color: var(--ink);
+  background: var(--wash);
+}
+
+.lp .lp-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: var(--text-sm);
+}
+
+.lp-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.lp-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------- Hero --- */
+
+.lp-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(48px, 9vw, 112px) 0 clamp(56px, 8vw, 104px);
+}
+
+.lp-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+
+.lp-hero h1 {
+  margin: 0 0 22px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6.2vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+/* Tagline besar: dua baris, kata kedua lebih redup (senada .lp-statement span) */
+.lp-hero h1.lp-hero__tagline {
+  margin: 0 0 24px;
+  font-size: clamp(40px, 6.4vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.lp-hero__tagline span {
+  display: block;
+}
+.lp-hero__accent {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.lp-lead {
+  max-width: 34em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.lp-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.lp-cta--center {
+  justify-content: center;
+}
+
+/* animasi hero menyatu dengan latar: tanpa kotak; tepi memudar digambar di canvas */
+.lp-hero__art {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 1.06;
+  justify-self: end;
+}
+.lp-hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .lp-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-hero__art {
+    justify-self: center;
+    max-width: 420px;
+  }
+}
+
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lp-hero__copy > * {
+    animation: lp-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .lp-hero__copy > *:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  .lp-hero__copy > *:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .lp-hero__copy > *:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .lp-hero__art {
+    animation: lp-rise 0.9s 0.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* -------------------------------------------------------------- Board --- */
+
+/* Papan simulasi: tanpa kotak, garis, atau teks pendamping. Tepinya memudar ke latar. */
+.lp-board {
+  position: relative;
+  margin: 0;
+}
+/* pemudaran tepi lewat lapisan gradien (lebih ringan daripada mask pada papan yang bergerak) */
+.lp-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 74% 74% at 50% 50%, rgba(255, 255, 255, 0) 58%, var(--paper) 100%);
+  pointer-events: none;
+}
+
+/* Papan bersifat dekoratif. Hapus dua baris ini jika ingin papan bisa disentuh. */
+.lp-board__canvas {
+  width: 100%;
+  pointer-events: none;
+  /* touch-action: pan-y !important → lihat "Papan JSXGraph" di styles/jsxgraph.css */
+}
+
+.lp-board .jxgbox {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* font-family !important → lihat "Papan JSXGraph" di styles/jsxgraph.css */

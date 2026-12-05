@@ -1,0 +1,42 @@
+/* ==========================================================================
+   Lab Simulasi Matematika — landing page
+   Krem hangat + aksen terakota, tipografi tenang ala Claude.
+   Font dimuat dari index.html (Hanken Grotesk, Newsreader);
+   bila gagal dimuat, tampilan tetap rapi dengan Georgia + font sistem.
+   ========================================================================== */
+
+.lp {
+  --pad: clamp(20px, 5vw, 40px);
+
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  text-rendering: optimizeLegibility;
+}
+
+.lp a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lp h1,
+.lp h2,
+.lp h3,
+.lp p {
+  margin: 0;
+}
+
+.lp-wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.lp-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--accent-hover);
+}

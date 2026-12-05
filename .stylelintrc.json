@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json.schemastore.org/stylelintrc.json",
+  "reportNeedlessDisables": false,
+  "rules": {
+    "color-no-hex": [
+      true,
+      {
+        "severity": "warning",
+        "message": "Pakai token var(--color-*) dari src/styles/tokens.css (hex hanya boleh di sana)."
+      }
+    ],
+    "declaration-no-important": [
+      true,
+      {
+        "message": "Hindari !important. Bila memang perlu, tulis stylelint-disable dengan alasan (-- alasan)."
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "box-shadow": [
+          "/^(?!(?:none|inherit|initial|unset|(?:inset )?0 0 0 [\\d.]+px (?:[a-z-]+\\([^)]*\\)|#?[\\w-]+))$)/"
+        ],
+        "font-size": [
+          "/^[0-9.]+px$/"
+        ],
+        "border-radius": [
+          "/^[0-9.]+px$/"
+        ]
+      },
+      {
+        "message": "Tanpa bayangan: hanya none atau cincin tanpa blur (0 0 0 Npx warna). Font dan radius: pakai token var(--text-*) / var(--radius-*) dari src/styles/tokens.css."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/styles/tokens.css",
+        "src/styles/jsxgraph.css"
+      ],
+      "rules": {
+        "color-no-hex": null
+      }
+    },
+    {
+      "files": [
+        "src/styles/utilities.css"
+      ],
+      "rules": {
+        "declaration-no-important": null
+      }
+    },
+    {
+      "files": [
+        "src/slides/styles/*.css",
+        "src/styles/jsxgraph.css"
+      ],
+      "rules": {
+        "declaration-property-value-disallowed-list": [
+          {
+            "box-shadow": [
+              "/^(?!(?:none|inherit|initial|unset|(?:inset )?0 0 0 [\\d.]+px (?:[a-z-]+\\([^)]*\\)|#?[\\w-]+))$)/"
+            ]
+          },
+          {
+            "message": "Tanpa bayangan: hanya none atau cincin tanpa blur (0 0 0 Npx warna)."
+          }
+        ]
+      }
+    }
+  ]
+}

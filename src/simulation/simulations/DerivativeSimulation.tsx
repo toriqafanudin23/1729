@@ -62,7 +62,7 @@ const colors = {
   q: calcColors.secant,
   helper: "#9c9a92",
   gap: "#a8392f",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -174,11 +174,11 @@ export function DerivativeSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -189,7 +189,7 @@ export function DerivativeSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -202,7 +202,7 @@ export function DerivativeSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -300,12 +300,12 @@ export function DerivativeSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: color,
           highlight: false,
           fixed: true,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         },
       ) as unknown as Settable;
       return { point, label };
@@ -464,6 +464,7 @@ export function DerivativeSimulation() {
   return (
     <SimulationShell
       title="Simulasi turunan"
+      className="sim--roomy"
       onReset={resetParams}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -738,14 +739,14 @@ export function DerivativeSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.secant }}>Tali busur: </strong>
             kemiringan PQ adalah{" "}
             <SimMath tex={String.raw`\dfrac{f(x_0+h)-f(x_0)}{h}`} />. Saat h
             mengecil, titik Q merapat ke P dan tali busur berputar menuju garis
             singgung.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.tangent }}>
               Limit dan turunan:{" "}
             </strong>

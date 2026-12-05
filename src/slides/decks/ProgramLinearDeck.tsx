@@ -225,7 +225,7 @@ function LPSlide(p: { eyebrow: string; title: string; copy: ReactNode; presets: 
                 ({n(q[0])}, {n(q[1])}) → Z = {n(z(q))}
               </div>
             ))}
-            {k !== null && <div style={{ color: C.violet }}>garis selidik Z = {n(k)}: {hit ? "memotong daerah" : "di luar daerah"}</div>}
+            {k !== null && <div className="u-c-violet">garis selidik Z = {n(k)}: {hit ? "memotong daerah" : "di luar daerah"}</div>}
             {step >= 3 && (pre.ints
               ? <div className="ds-ok">Titik bulat terbaik: Z = {n(opt)} di {bests.map((q) => `(${q[0]}, ${q[1]})`).join(" dan ")}</div>
               : <div className="ds-ok">{bests.length > 1 ? `Optimum ganda: Z = ${n(opt)} di seluruh ruas ${bests.map((q) => `(${n(q[0])}, ${n(q[1])})`).join("–")}` : `${pre.max ? "Maksimum" : "Minimum"} Z = ${n(opt)} di (${n(bests[0][0])}, ${n(bests[0][1])})`}</div>)}

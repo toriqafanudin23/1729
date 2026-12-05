@@ -133,9 +133,9 @@ function ElementsSlide() {
   const s = orient(KINDS[k].s);
   const F = s.F.length, E = edgesOf(s).length, V = s.V.length;
   const d = [
-    <>Sisi: bidang datar yang membatasi bangun. Jumlah <b style={{ color: C.blue }}>{F}</b>.</>,
-    <>Rusuk: garis pertemuan dua sisi. Jumlah <b style={{ color: C.red }}>{E}</b>.</>,
-    <>Titik sudut: titik pertemuan rusuk. Jumlah <b style={{ color: C.red }}>{V}</b>.</>,
+    <>Sisi: bidang datar yang membatasi bangun. Jumlah <b className="u-c-blue">{F}</b>.</>,
+    <>Rusuk: garis pertemuan dua sisi. Jumlah <b className="u-c-red">{E}</b>.</>,
+    <>Titik sudut: titik pertemuan rusuk. Jumlah <b className="u-c-red">{V}</b>.</>,
     <>Sisi {F} · rusuk {E} · titik sudut {V}</>,
   ];
   return (
@@ -191,7 +191,7 @@ function DimsSlide() {
       eyebrow="01 · Kubus dan balok"
       title="Kubus adalah balok istimewa"
       copy={<>
-        <p>Balok punya <b>6 sisi</b> berbentuk persegi panjang, <b>12 rusuk</b>, dan <b>8 titik sudut</b>. Rusuknya terbagi tiga kelompok: panjang <b style={{ color: C.blue }}>p</b>, lebar <b style={{ color: C.orange }}>l</b>, tinggi <b style={{ color: C.teal }}>t</b>, masing-masing 4 buah.</p>
+        <p>Balok punya <b>6 sisi</b> berbentuk persegi panjang, <b>12 rusuk</b>, dan <b>8 titik sudut</b>. Rusuknya terbagi tiga kelompok: panjang <b className="u-c-blue">p</b>, lebar <b className="u-c-orange">l</b>, tinggi <b className="u-c-teal">t</b>, masing-masing 4 buah.</p>
         <p className="fragment">Bila p = l = t, semua sisinya <b>persegi kongruen</b>. Itulah kubus.</p>
         <p className="fragment">Panjang seluruh kerangka (kawat): {tex(raw`4(p+l+t)`)}. Pada kubus: {tex(raw`12s`)}.</p>
       </>}
@@ -944,8 +944,8 @@ function PyrAreaSlide() {
       eyebrow="03 · Luas permukaan"
       title="Luas permukaan limas"
       copy={<>
-        <p>Limas persegi beraturan: alas persegi dan <b>4 segitiga</b> kongruen. Tinggi segitiga itu bukan tinggi limas, melainkan <b style={{ color: C.red }}>s</b>.</p>
-        <p className="fragment">Segitiga siku-siku <b style={{ color: C.violet }}>t</b>, <b style={{ color: C.teal }}>a/2</b>, <b style={{ color: C.red }}>s</b> memberi {tex(raw`s=\sqrt{t^{2}+(a/2)^{2}}`)}.</p>
+        <p>Limas persegi beraturan: alas persegi dan <b>4 segitiga</b> kongruen. Tinggi segitiga itu bukan tinggi limas, melainkan <b className="u-c-red">s</b>.</p>
+        <p className="fragment">Segitiga siku-siku <b className="u-c-violet">t</b>, <b className="u-c-teal">a/2</b>, <b className="u-c-red">s</b> memberi {tex(raw`s=\sqrt{t^{2}+(a/2)^{2}}`)}.</p>
         <p className="fragment">{tex(raw`L=a^{2}+4\times\tfrac12\,a\,s=a^{2}+2as`)}</p>
         <p className="ds-muted">Contoh bulat: a = 6, t = 4, maka s = 5.</p>
       </>}
@@ -1125,7 +1125,7 @@ function ClosingSlide() {
         <p className="fragment">Limas hanya <b>sepertiga</b> prisma yang beralas dan bertinggi sama.</p>
         <p className="fragment">Kini rumus-rumus itu adalah sesuatu yang pernah Anda <b>lipat dan tumpuk sendiri</b>.</p>
       </>}
-      stage={<div className="ds-read ds-math" style={{ maxWidth: 560, display: "grid", gap: 18 }}>
+      stage={<div className="ds-read ds-math u-maxw-560 u-grid u-gap-18">
         {tex(raw`L_{\text{prisma}}=2L_{alas}+K_{alas}\,t`)}
         {tex(raw`V_{\text{prisma}}=L_{alas}\,t`)}
         {tex(raw`V_{\text{limas}}=\tfrac13L_{alas}\,t`)}

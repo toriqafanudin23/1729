@@ -1,0 +1,143 @@
+/* Kit UI simulasi (gaya GeoGebra). Dipakai semua simulasi; prefix: sim-
+   Urutan: (1) ponsel lanskap = dasar, (2) desktop/tablet,
+   (3) potret, (4) layar penuh.
+   Panel : grafik = 1 : 2. Gaya khusus satu simulasi JANGAN ditaruh di sini;
+   beri warna lewat variabel --sim-accent atau props. */
+
+.sim,
+.sim {
+  --sim-primary: var(--color-ink-soft);
+  --sim-primary-dark: var(--color-ink-soft);
+  --sim-primary-soft: var(--color-oat);
+  --sim-text: var(--color-ink-soft);
+  --sim-muted: var(--color-mute);
+  --sim-border: var(--color-line-strong);
+  --sim-surface: var(--color-white);
+  --sim-surface-alt: var(--color-wash);
+  --sim-accent: var(--sim-primary);
+
+  --sim-bar-h: 40px;
+  --sim-btn: 34px; /* tombol bilah atas; sama dengan --sim-fab */
+  --sim-fab: 34px; /* tombol zoom/layar penuh di atas grafik */
+  --sim-ctl: 36px; /* kontrol di panel: segmen, tombol teks, isian */
+  --sim-track: 4px;
+  --sim-thumb: 16px;
+  --sim-step: 24px;
+  --sim-radius: var(--radius-md);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: min(100dvh, 460px);
+  overflow: hidden;
+  border: 1px solid var(--sim-border);
+  background: var(--sim-surface);
+  color: var(--sim-text);
+  font-family: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  font-size: var(--text-xs);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sim button {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+
+.sim button:focus-visible,
+.sim input:focus-visible {
+  outline: 2px solid var(--sim-text);
+  outline-offset: 2px;
+}
+
+.sim .katex {
+  font-size: 1.08em;
+}
+
+.sim .katex-display {
+  margin: 0;
+}
+
+/* ───────── Bilah atas ───────── */
+
+.sim-bar {
+  position: relative;
+  z-index: var(--z-bar);
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 4px;
+  height: var(--sim-bar-h);
+  padding: 0 6px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--sim-border);
+  background: var(--sim-surface);
+  scrollbar-width: none;
+}
+
+.sim-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sim-bar__sep {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+}
+
+.sim-bar__spacer {
+  flex: 1 1 auto;
+}
+
+.sim-btn {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--sim-btn);
+  height: var(--sim-btn);
+  padding: 0 7px;
+  border: 0;
+  border-radius: var(--sim-radius);
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.sim-btn {
+  color: var(--sim-muted);
+  font-weight: 500;
+  transition: color 0.15s, box-shadow 0.15s;
+}
+
+.sim-btn:hover {
+  background: transparent;
+  color: var(--sim-text);
+}
+
+/* Aktif: teks gelap + garis bawah tipis di bawah teks saja */
+.sim-btn[aria-pressed="true"],
+.sim-btn[aria-expanded="true"] {
+  background: transparent;
+  color: var(--sim-text);
+}
+
+.sim-btn[aria-pressed="true"] .sim-btn__label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
+}
+
+.sim-btn__label {
+  display: none;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -1,0 +1,30 @@
+/* ==========================================================================
+   Utilitas kecil (awalan u-). Menggantikan style={{ ... }} statis di JSX.
+   Memakai !important dengan sengaja: gaya inline dulu selalu menang atas
+   aturan komponen (.ds-copy b, .mt-p b, dst.), dan utilitas harus berperilaku
+   sama. Hanya file ini yang boleh memakai !important untuk tujuan itu.
+   Nilai dinamis (dari state/data) tetap inline di JSX.
+   ========================================================================== */
+
+/* Warna palet grafik (selaras dengan objek C di slides/common/core.tsx) */
+.u-c-ink { color: var(--color-ink) !important; }
+.u-c-mute { color: var(--color-mute) !important; }
+.u-c-blue { color: var(--color-blue) !important; }
+.u-c-orange { color: var(--color-accent) !important; }
+.u-c-violet { color: var(--color-violet) !important; }
+.u-c-teal { color: var(--color-green) !important; }
+.u-c-green { color: var(--color-ok) !important; }
+.u-c-red { color: var(--color-red) !important; }
+
+/* Tata letak dan jarak */
+.u-m0 { margin: 0 !important; }
+.u-mt-0 { margin-top: 0 !important; }
+.u-mt-6 { margin-top: 6px !important; }
+.u-mt-8 { margin-top: 8px !important; }
+.u-center { text-align: center !important; }
+.u-nowrap { white-space: nowrap !important; }
+.u-self-end { align-self: end !important; }
+.u-overflow-x-auto { overflow-x: auto !important; }
+.u-grid { display: grid !important; }
+.u-gap-18 { gap: 18px !important; }
+.u-maxw-560 { max-width: 560px !important; }

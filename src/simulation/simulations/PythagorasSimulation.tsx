@@ -83,7 +83,7 @@ const colors = {
   c: "#5f7a45",
   tri: "#4a7aa8",
   muted: "#73726c",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 const MIN_SIDE = 1;
@@ -226,11 +226,11 @@ export function PythagorasSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = create(
       "axis",
@@ -241,7 +241,7 @@ export function PythagorasSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as AxisEl;
@@ -254,7 +254,7 @@ export function PythagorasSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as AxisEl;
@@ -375,7 +375,7 @@ export function PythagorasSimulation() {
           strokeColor: color,
           layer: 8,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
           ...base,
         }),
       );
@@ -808,6 +808,7 @@ export function PythagorasSimulation() {
   return (
     <SimulationShell
       title="Simulasi Teorema Pythagoras"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -980,7 +981,7 @@ export function PythagorasSimulation() {
                     setProgress(value);
                   }}
                 />
-                <div className="sim-btn-row" style={{ marginTop: 6 }}>
+                <div className="sim-btn-row u-mt-6">
                   <button
                     type="button"
                     className="sim-text-btn"
@@ -1015,8 +1016,8 @@ export function PythagorasSimulation() {
             {!proof && params.gamma !== RIGHT && (
               <button
                 type="button"
-                className="sim-text-btn"
-                style={{ marginTop: 6 }}
+                className="sim-text-btn u-mt-6"
+
                 onClick={() => updateParam("gamma", RIGHT)}
               >
                 Jadikan sudut siku-siku (90°)
@@ -1070,7 +1071,7 @@ export function PythagorasSimulation() {
           )}
 
           <SimSection title="Hasil">
-            <p className="sim-callout" role="status" style={{ marginTop: 0 }}>
+            <p className="sim-callout u-mt-0" role="status">
               {resultText}
             </p>
             <ul className="sim-rows" aria-live="polite">
@@ -1180,12 +1181,12 @@ export function PythagorasSimulation() {
             <details className="sim-guide" open>
               <summary>{proof ? "Bukti aljabar" : "Rumus dengan nilai saat ini"}</summary>
               {formulas.map((tex, i) => (
-                <div key={i} className="sim-wrap" style={{ overflowX: "auto" }}>
+                <div key={i} className="sim-wrap u-overflow-x-auto">
                   <SimMath tex={tex} />
                 </div>
               ))}
             </details>
-            <details className="sim-guide" style={{ marginTop: 6 }}>
+            <details className="sim-guide u-mt-6">
               <summary>{proof ? "Cara membaca gambar" : "Kebalikan teorema Pythagoras"}</summary>
               {proof ? (
                 <ol style={{ margin: "4px 0 0", paddingLeft: 18 }}>
@@ -1213,27 +1214,27 @@ export function PythagorasSimulation() {
       notes={
         proof ? (
           <>
-            <p style={{ margin: 0 }}>
+            <p className="u-m0">
               <strong style={{ color: colors.c }}>Bukti penataan ulang: </strong>
               empat segitiga siku-siku yang sama dipindahkan di dalam persegi bersisi{" "}
               <SimMath tex="a+b" />. Sisa yang tidak tertutup berupa persegi{" "}
               <SimMath tex="c^{2}" /> pada susunan awal dan dua persegi{" "}
               <SimMath tex="a^{2}" /> dan <SimMath tex="b^{2}" /> pada susunan akhir.
             </p>
-            <p style={{ margin: 0 }}>
+            <p className="u-m0">
               Luas persegi besar dan luas empat segitiga tidak berubah, jadi luas sisanya
               juga tidak berubah. Karena itu <SimMath tex="c^{2}=a^{2}+b^{2}" />.
             </p>
           </>
         ) : (
           <>
-            <p style={{ margin: 0 }}>
+            <p className="u-m0">
               <strong style={{ color: colors.tri }}>Teorema Pythagoras: </strong>
               pada segitiga siku-siku, luas persegi pada sisi miring sama dengan jumlah
               luas persegi pada kedua sisi tegak, yaitu{" "}
               <SimMath tex="a^{2}+b^{2}=c^{2}" />.
             </p>
-            <p style={{ margin: 0 }}>
+            <p className="u-m0">
               <strong style={{ color: colors.c }}>Uji kebalikannya: </strong>
               ubah sudut C. Pada sudut lancip <SimMath tex="a^{2}+b^{2}>c^{2}" />, pada sudut
               tumpul <SimMath tex="a^{2}+b^{2}<c^{2}" />.

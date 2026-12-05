@@ -1,5 +1,5 @@
 import { createElement, memo, useMemo } from "react";
-import "katex/dist/katex.min.css";
+import "../../styles/vendor-katex.css";
 import { renderMath } from "../../pages/latihan_soal/lib/math";
 
 interface RichProps {

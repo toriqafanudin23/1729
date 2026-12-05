@@ -4,7 +4,7 @@
    `step`, dan `step` itu menjadi parameter papan. Papan hanya hidup saat slidenya tampil. */
 import JXG from "jsxgraph";
 import Reveal from "reveal.js";
-import "reveal.js/reveal.css";
+import "../../styles/vendor-reveal.css";
 import {
   createContext, useContext, useEffect, useId, useRef, useState,
   type CSSProperties, type ReactNode, type RefObject,
@@ -145,7 +145,7 @@ export const still = { fixed: true, highlight: false, showInfobox: false };
 
 export function backdrop(b: B) {
   mk(b, "grid", [], { strokeColor: C.grid, strokeWidth: 1, majorStep: 1, minorElements: 0, highlight: false });
-  const ticks = { strokeColor: C.soft, drawZero: false, majorHeight: 7, minorTicks: 0, label: { fontSize: 11, strokeColor: C.mute } };
+  const ticks = { strokeColor: C.soft, drawZero: false, majorHeight: 7, minorTicks: 0, label: { fontSize: 12, strokeColor: C.mute } };
   const ax = { strokeColor: C.soft, strokeWidth: 1.25, highlight: false, ticks };
   mk(b, "axis", [[0, 0], [1, 0]], ax);
   mk(b, "axis", [[0, 0], [0, 1]], ax);

@@ -1,0 +1,51 @@
+/* ==========================================================================
+   1729 — landing & katalog latihan soal
+   Hitam-putih, slate, tipografi tenang. Token sama dengan landing simulasi.
+   Semua kelas berawalan `lk-`. Contoh soal di hero memakai gaya `lt-` dari
+   LatihanPage.css (impor LatihanPage.css lebih dulu, lalu berkas ini).
+   ========================================================================== */
+
+.lk {
+  --pad: clamp(20px, 5vw, 40px);
+  --nav-h: calc(var(--header-h) + 8px);
+
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  text-rendering: optimizeLegibility;
+}
+
+.lk a {
+  color: inherit;
+  text-decoration: none;
+}
+.lk h1,
+.lk h2,
+.lk h3,
+.lk p,
+.lk dl,
+.lk dd,
+.lk ul,
+.lk ol {
+  margin: 0;
+}
+.lk ul,
+.lk ol {
+  padding: 0;
+  list-style: none;
+}
+
+.lk-wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.lk-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--mute);
+}

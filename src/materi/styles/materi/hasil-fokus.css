@@ -1,0 +1,140 @@
+/* ------------------------------------------------- Hasil dan penutup ---- */
+
+.mt-result {
+  max-width: var(--read);
+  padding: 18px 22px 20px;
+  border: 1px solid var(--ok-line);
+  border-radius: var(--radius-lg);
+  background: var(--ok-bg);
+}
+.mt-result__title {
+  font: 600 var(--text-xs)/1.3 var(--sans);
+  color: var(--ok);
+}
+.mt-result__big {
+  margin: 4px 0 6px;
+  font: 400 var(--text-xl)/1.35 var(--serif);
+  color: var(--ink);
+}
+.mt-result__big span {
+  color: var(--mute);
+  font-size: var(--text-base);
+}
+.mt-result__sub {
+  margin-top: 6px;
+  font-size: var(--text-base);
+}
+.mt-result__list {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+.mt-result__list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.sp .mt-result__list a {
+  font-weight: 600;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mt-result__list span {
+  font-size: var(--text-xs);
+  color: var(--mute);
+}
+.mt-next {
+  display: grid;
+  max-width: var(--read);
+  border-top: 1px solid var(--line-strong);
+}
+.mt-next li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sp .mt-next a {
+  font: 600 var(--text-base)/1.3 var(--serif);
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mt-next span {
+  font-size: var(--text-sm);
+  color: var(--mute);
+}
+
+.mt-pager {
+  max-width: var(--read);
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-strong);
+}
+.mt-pager__note {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-line);
+  font: 500 var(--text-sm)/1.5 var(--sans);
+  color: var(--warn);
+}
+.mt-pager__row {
+  display: grid;
+  gap: 10px;
+}
+.sp .mt-pager__link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  font: 600 var(--text-base)/1.3 var(--serif);
+  color: var(--ink);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.sp .mt-pager__link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.mt-pager__link small {
+  display: block;
+  margin-bottom: 2px;
+  font: 500 var(--text-xs)/1.3 var(--sans);
+  color: var(--mute);
+}
+.mt-pager__link--next {
+  justify-content: space-between;
+  text-align: right;
+}
+
+/* ------------------------------------------------------ Fokus & gerak --- */
+
+.sp .mt-btn:focus-visible,
+.sp .mt-key:focus-visible,
+.sp .mt-chip:focus-visible,
+.sp .mt-seg button:focus-visible,
+.sp .mt-slider__row button:focus-visible,
+.sp .mt-slider__row input:focus-visible,
+.mt-contoh__sol summary:focus-visible,
+.mt-tablewrap:focus-visible,
+.mt-difftable:focus-visible,
+.mt-check input:focus-visible,
+.mt-specimen__ctl input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-minibar span,
+  .sp .mt-btn,
+  .mt-choice__item,
+  .mt-cp__field,
+  .sp .mt-pager__link {
+    transition: none;
+  }
+}

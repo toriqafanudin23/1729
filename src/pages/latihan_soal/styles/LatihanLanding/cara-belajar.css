@@ -1,0 +1,63 @@
+/* --------------------------------------------------------- Cara belajar --- */
+
+.lk-section--ink {
+  background: var(--ink);
+  color: var(--color-line-strong);
+}
+.lk-section--ink .lk-eyebrow {
+  color: var(--soft);
+}
+.lk-section--ink .lk-h2 {
+  color: var(--color-white);
+}
+.lk-why {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(32px, 7vw, 96px);
+  align-items: start;
+}
+.lk-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 22px 0;
+  border-top: 1px solid var(--color-body);
+}
+.lk-steps li:last-child {
+  border-bottom: 1px solid var(--color-body);
+}
+.lk-steps__no {
+  padding-top: 4px;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--soft);
+}
+.lk-steps h3 {
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  color: var(--color-white);
+}
+.lk-steps p {
+  max-width: 30em;
+}
+@media (max-width: 860px) {
+  .lk-why {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------- Final --- */
+
+.lk-final {
+  text-align: center;
+}
+.lk-final .lk-h2,
+.lk-final .lk-lead {
+  margin-inline: auto;
+}
+.lk-final .lk-lead {
+  margin-top: 16px;
+}

@@ -1,0 +1,116 @@
+/* --------------------------------------------------------------- Paket --- */
+
+.sp.ws .ws-note {
+  max-width: 40em;
+  margin-top: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-accent);
+  font-size: var(--text-sm);
+  color: var(--mute);
+}
+.ws-packages {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: clamp(28px, 4vw, 44px);
+  align-items: stretch;
+}
+.ws-pkg {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+}
+.ws-pkg--featured {
+  border-color: var(--ink);
+}
+.ws-pkg__tag {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--mute);
+}
+.ws-pkg--featured .ws-pkg__tag {
+  color: var(--color-accent-strong);
+}
+.ws-pkg h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--text-2xl);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.ws-pkg__desc {
+  font-size: var(--text-sm);
+}
+.sp.ws .ws-pkg__price {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+.ws-pkg__price span {
+  font-size: var(--text-xs);
+  color: var(--mute);
+}
+.ws-pkg__price strong {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--text-3xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.sp.ws .ws-pkg__list {
+  display: grid;
+  flex: 1;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: var(--text-sm);
+}
+.ws-pkg__list li {
+  position: relative;
+  padding-left: 22px;
+}
+.ws-pkg__list li::before {
+  content: "";
+  position: absolute;
+  top: 0.5em;
+  left: 2px;
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-50%) rotate(-45deg);
+}
+.sp.ws .ws-included {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+  margin-top: 28px;
+  padding: 20px 24px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--wash);
+}
+.ws-included h3 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+.ws-included ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  font-size: var(--text-sm);
+}
+.ws-included li::before {
+  content: "· ";
+  color: var(--color-accent);
+  font-weight: 700;
+}

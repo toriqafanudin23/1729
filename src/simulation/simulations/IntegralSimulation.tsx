@@ -75,7 +75,7 @@ const colors = {
   point: calcColors.point,
   error: "#a8392f",
   ink: "#4d4c48",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -201,11 +201,11 @@ export function IntegralSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -216,7 +216,7 @@ export function IntegralSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -229,7 +229,7 @@ export function IntegralSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -332,12 +332,12 @@ export function IntegralSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: colors.point,
           highlight: false,
           fixed: true,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         },
       ) as unknown as Settable;
       return { point, label };
@@ -478,6 +478,7 @@ export function IntegralSimulation() {
   return (
     <SimulationShell
       title="Simulasi integral"
+      className="sim--roomy"
       onReset={resetParams}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -573,7 +574,7 @@ export function IntegralSimulation() {
                 </button>
               ))}
             </div>
-            <h3 className="sim-section__title" style={{ marginTop: 8 }}>
+            <h3 className="sim-section__title u-mt-8">
               Titik tinggi persegi panjang
             </h3>
             <div
@@ -697,7 +698,7 @@ export function IntegralSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.area }}>Jumlah Riemann: </strong>
             <SimMath
               tex={String.raw`S_n=\sum_{i=1}^{n} f(x_i^{*})\,\Delta x,\quad \Delta x=\dfrac{b-a}{n}`}
@@ -705,7 +706,7 @@ export function IntegralSimulation() {
             . Saat n membesar, S<sub>n</sub> menuju integral tentu{" "}
             <SimMath tex={String.raw`\int_a^b f(x)\,dx=F(b)-F(a)`} />.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.point }}>Luas bertanda: </strong>
             bagian grafik di bawah sumbu x menyumbang luas negatif, sehingga
             nilai integral bisa lebih kecil dari luas daerah sebenarnya.

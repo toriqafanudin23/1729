@@ -218,7 +218,7 @@ function ChordSlide() {
           <Range label={tex(raw`d\ (\text{apotema})`)} value={d} min={0} max={4} step={0.25} onChange={setD} color={C.orange} shown={n(de)} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.orange }}>apotema = {n(de)}</span> · <span style={{ color: C.blue }}>½ tali busur = {n(h)}</span><br />
+          <span className="u-c-orange">apotema = {n(de)}</span> · <span className="u-c-blue">½ tali busur = {n(h)}</span><br />
           tali busur CD = {n(2 * h)} · diameter = {n(2 * r)}{de === 0 && <> <span className="ds-ok">tali busur = diameter ✓</span></>}
         </div>
       </>}
@@ -297,7 +297,7 @@ function PolySlide() {
       eyebrow="02 · Nilai π"
       title="Mengurung π dengan segi banyak"
       copy={<>
-        <p>Keliling lingkaran terjepit di antara keliling segi-n <b style={{ color: C.orange }}>di dalam</b> dan <b style={{ color: C.blue }}>di luar</b> lingkaran.</p>
+        <p>Keliling lingkaran terjepit di antara keliling segi-n <b className="u-c-orange">di dalam</b> dan <b className="u-c-blue">di luar</b> lingkaran.</p>
         <p className="fragment">Tambah banyak sisi n. Kedua segi banyak merapat ke lingkaran.</p>
         <p className="fragment">Bagilah kelilingnya dengan diameter. Kedua nilai itu mengurung π.</p>
         <p className="fragment">Archimedes memakai segi-96 dan mendapat {tex(raw`\tfrac{223}{71}<\pi<\tfrac{22}{7}`)}, yaitu 3,1408 &lt; π &lt; 3,1429.</p>
@@ -309,8 +309,8 @@ function PolySlide() {
           <Range label={tex("n")} value={nn} min={4} max={96} step={1} onChange={setN} color={C.ink} shown={String(nn)} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.orange }}>keliling dalam ÷ d = {fmt(inn, 4)}</span><br />
-          <span style={{ color: C.blue }}>keliling luar ÷ d = {fmt(out, 4)}</span><br />
+          <span className="u-c-orange">keliling dalam ÷ d = {fmt(inn, 4)}</span><br />
+          <span className="u-c-blue">keliling luar ÷ d = {fmt(out, 4)}</span><br />
           {fmt(inn, 4)} &lt; π &lt; {fmt(out, 4)} (π = 3,1416…)
         </div>
       </>}
@@ -508,8 +508,8 @@ function CentralSlide() {
           <Range label="posisi P" value={s} min={0} max={1} step={0.01} onChange={setS} color={C.blue} shown={`${Math.round(s * 100)}%`} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.orange }}>∠AOB = {n(al)}°</span> · <span style={{ color: C.blue }}>∠APB = {n(angDeg(P, A, Bq))}°</span>
-          {q && <> · <span style={{ color: C.violet }}>∠AQB = {n(angDeg(Q, A, Bq))}°</span></>}<br />
+          <span className="u-c-orange">∠AOB = {n(al)}°</span> · <span className="u-c-blue">∠APB = {n(angDeg(P, A, Bq))}°</span>
+          {q && <> · <span className="u-c-violet">∠AQB = {n(angDeg(Q, A, Bq))}°</span></>}<br />
           ∠AOB ÷ ∠APB = {n(al / angDeg(P, A, Bq))}
         </div>
       </>}
@@ -642,8 +642,8 @@ function SegmentSlide() {
           <Range label={tex("r")} value={r} min={2} max={4} step={0.5} onChange={setR} color={C.ink} shown={n(r)} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.violet }}>juring = {n(jur)}</span><br />
-          <span style={{ color: C.orange }}>segitiga = ½ × {n(base)} × {n(h)} = {n(tri)}</span><br />
+          <span className="u-c-violet">juring = {n(jur)}</span><br />
+          <span className="u-c-orange">segitiga = ½ × {n(base)} × {n(h)} = {n(tri)}</span><br />
           <span className="ds-ok">tembereng = {n(jur)} − {n(tri)} = <b>{n(jur - tri)}</b></span>
         </div>
       </>}
@@ -813,8 +813,8 @@ function TanCommonSlide() {
       title="Persekutuan luar dan dalam"
       copy={<>
         <p>Garis yang menyinggung <b>dua lingkaran sekaligus</b> disebut garis singgung persekutuan.</p>
-        <p className="fragment"><b style={{ color: C.teal }}>Persekutuan luar</b>: kedua lingkaran berada pada <b>satu sisi</b> garis.</p>
-        <p className="fragment"><b style={{ color: C.violet }}>Persekutuan dalam</b>: garis <b>memotong</b> ruas AB, lingkaran berada di sisi berlawanan.</p>
+        <p className="fragment"><b className="u-c-teal">Persekutuan luar</b>: kedua lingkaran berada pada <b>satu sisi</b> garis.</p>
+        <p className="fragment"><b className="u-c-violet">Persekutuan dalam</b>: garis <b>memotong</b> ruas AB, lingkaran berada di sisi berlawanan.</p>
         <p className="fragment">Banyak garis ditentukan oleh jarak pusat {tex("d")} terhadap {tex("R+r")} dan {tex("|R-r|")}.</p>
       </>}
       stage={<>
@@ -827,7 +827,7 @@ function TanCommonSlide() {
         </div>
         <div className="ds-read">
           {info}<br />
-          <span style={{ color: C.teal }}>panjang luar = {luar === null ? "—" : n(luar)}</span> · <span style={{ color: C.violet }}>panjang dalam = {dalam === null ? (Math.abs(d - sm) < 1e-9 ? "0" : "—") : n(dalam)}</span>
+          <span className="u-c-teal">panjang luar = {luar === null ? "—" : n(luar)}</span> · <span className="u-c-violet">panjang dalam = {dalam === null ? (Math.abs(d - sm) < 1e-9 ? "0" : "—") : n(dalam)}</span>
         </div>
       </>}
     />
@@ -1084,7 +1084,7 @@ function CompareSlide() {
       eyebrow="06 · Luar dan dalam"
       title="Dua lingkaran, satu segitiga"
       copy={<>
-        <p>Setiap segitiga punya <b style={{ color: C.blue }}>satu lingkaran luar</b> (melalui titik sudut) dan <b style={{ color: C.teal }}>satu lingkaran dalam</b> (menyinggung sisi).</p>
+        <p>Setiap segitiga punya <b className="u-c-blue">satu lingkaran luar</b> (melalui titik sudut) dan <b className="u-c-teal">satu lingkaran dalam</b> (menyinggung sisi).</p>
         <p className="ds-math">{tex(raw`R=\dfrac{abc}{4L}\qquad r=\dfrac{L}{s}`)}</p>
         <p className="ds-muted">Pilih jenis segitiga dan amati perbandingan R dan r.</p>
       </>}
@@ -1093,7 +1093,7 @@ function CompareSlide() {
         <Chips value={k} onPick={setK} items={COMP.map((x, i) => ({ v: i, label: x.t }))} />
         <div className="ds-read">
           sisi {n(t.a)}, {n(t.b)}, {n(t.c)} · L = {n(t.L)} · s = {n(t.s)}<br />
-          <span style={{ color: C.blue }}>R = {n(t.R)}</span> · <span style={{ color: C.teal }}>r = {n(t.r)}</span> · R ÷ r = {n(t.R / t.r)}<br />
+          <span className="u-c-blue">R = {n(t.R)}</span> · <span className="u-c-teal">r = {n(t.r)}</span> · R ÷ r = {n(t.R / t.r)}<br />
           {p.note}
         </div>
       </>}
@@ -1157,7 +1157,7 @@ function ClosingSlide() {
         <p className="fragment">Garis singgung selalu <b>tegak lurus jari-jari</b>, sehingga Pythagoras memberi panjangnya.</p>
         <p className="fragment">Kini rumus-rumus itu adalah sesuatu yang pernah Anda <b>gerakkan sendiri</b>.</p>
       </>}
-      stage={<div className="ds-read ds-math" style={{ maxWidth: 560, display: "grid", gap: 18 }}>
+      stage={<div className="ds-read ds-math u-maxw-560 u-grid u-gap-18">
         {tex(raw`K=2\pi r,\qquad L=\pi r^{2}`)}
         {tex(raw`\angle\text{pusat}=2\times\angle\text{keliling}`)}
         {tex(raw`\text{busur}=\dfrac{\alpha}{360^\circ}\times2\pi r`)}

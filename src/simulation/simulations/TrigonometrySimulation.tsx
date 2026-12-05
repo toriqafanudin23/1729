@@ -60,7 +60,7 @@ const colors = {
   theta: "#7a76a8",
   guide: "#8f8d85",
   ink: "#262624",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -254,7 +254,7 @@ export function TrigonometrySimulation() {
         board.create("text", [x, y, text], {
           anchorX,
           anchorY,
-          fontSize: 10,
+          fontSize: 14,
           strokeColor: "#5e5d59",
           fixed: true,
           highlight: false,
@@ -506,12 +506,12 @@ export function TrigonometrySimulation() {
       {
         anchorX: "left",
         anchorY: "bottom",
-        fontSize: 12,
+        fontSize: 14,
         strokeColor: colors.theta,
         highlight: false,
         fixed: true,
         cssStyle:
-          "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+          "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
       },
     ) as unknown as Settable;
 
@@ -526,7 +526,7 @@ export function TrigonometrySimulation() {
       {
         anchorX: "middle",
         anchorY: "middle",
-        fontSize: 13,
+        fontSize: 15,
         strokeColor: colors.theta,
         highlight: false,
         fixed: true,
@@ -648,6 +648,7 @@ export function TrigonometrySimulation() {
   return (
     <SimulationShell
       title="Simulasi trigonometri"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -826,7 +827,7 @@ export function TrigonometrySimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.theta }}>Lingkaran satuan</strong>
             {": titik "}
             <SimMath tex={String.raw`P(\cos\theta,\sin\theta)`} />
@@ -836,13 +837,13 @@ export function TrigonometrySimulation() {
             />
             {"."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.sin }}>Sinus</strong>
             {" adalah tinggi titik P (ordinat), "}
             <strong style={{ color: colors.cos }}>kosinus</strong>
             {" adalah posisi mendatarnya (absis). Garis putus-putus memindahkan nilai sinus ke grafik gelombang di kanan."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.tan }}>Tangen</strong>
             {": "}
             <SimMath tex={String.raw`\tan\theta=\dfrac{\sin\theta}{\cos\theta}`} />

@@ -1,0 +1,305 @@
+/* ==========================================================================
+   Optimasi HP / layar sentuh
+   ========================================================================== */
+
+.sp .mt-btn,
+.sp .mt-key,
+.sp .mt-chip,
+.sp .mt-seg button,
+.sp .mt-slider__row button,
+.mt-choice__item,
+.mt-contoh__sol summary,
+.mt-mobilebar__btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Slider: jalur dan jempol besar agar mudah digeser dengan jari */
+.sp .mt-slider__row input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  background: transparent;
+}
+.mt-slider__row input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+  background: color-mix(in srgb, var(--c) 24%, var(--color-line));
+}
+.mt-slider__row input[type="range"]::-moz-range-track {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-line);
+  background: color-mix(in srgb, var(--c) 24%, var(--color-line));
+}
+.mt-slider__row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.mt-slider__row input[type="range"]::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+/* Papan menempel di atas saat slider di bawahnya digeser (tampilan satu kolom) */
+@container (max-width: 699.98px) {
+  .mt-lab__stage:has(.mt-boardbox) {
+    --stick: calc(var(--header-h) + 56px); /* header situs + bilah bab 55px */
+    position: sticky;
+    top: var(--stick);
+    z-index: var(--z-float);
+    align-self: start;
+    background: var(--color-white);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .mt-boardbox {
+    aspect-ratio: auto;
+    height: 34vh;
+    height: clamp(190px, 34svh, 290px);
+  }
+  .mt-lab__panel {
+    gap: 14px;
+    padding: 14px;
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1121px) {
+  /* tanpa bilah bab di layar lebar */
+  @container (max-width: 699.98px) {
+    .mt-lab__stage:has(.mt-boardbox) {
+      --stick: calc(var(--header-h) + 8px);
+    }
+  }
+}
+
+/* Layar sentuh: sasaran sentuh minimal 44px */
+@media (pointer: coarse) {
+  .sp .mt-slider__row button {
+    width: 44px;
+    height: 44px;
+    font-size: var(--text-lg);
+  }
+  .sp .mt-key {
+    min-width: 48px;
+    height: 44px;
+  }
+  .sp .mt-chip {
+    min-height: 44px;
+    padding: 0 16px;
+  }
+  .sp .mt-seg button {
+    min-height: 44px;
+  }
+  .sp .mt-btn--ghost,
+  .sp .mt-btn--quiet {
+    min-height: 44px;
+  }
+  .mt-choice__item {
+    min-height: 48px;
+    padding-block: 12px;
+  }
+  .mt-contoh__sol summary {
+    min-height: 44px;
+  }
+  .mt-cp__keys {
+    gap: 8px;
+  }
+}
+
+/* Bilah bab di HP: nomor bab, judul, dan progres bab ini */
+.sp .mt-mobilebar__btn {
+  min-height: 52px;
+  padding-inline: max(var(--pad), env(safe-area-inset-left, 0)) max(var(--pad), env(safe-area-inset-right, 0));
+}
+.mt-mobilebar__no {
+  flex: none;
+  font-weight: 600;
+  color: var(--ink);
+}
+.mt-mobilebar__count {
+  flex: none;
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  font: 600 var(--text-xs)/1.2 var(--mono);
+  color: var(--mute);
+}
+.mt-mobilebar__count.is-done {
+  border-color: var(--ok-line);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.mt-mobilebar__bar {
+  display: block;
+  height: 3px;
+  background: var(--line);
+}
+.mt-mobilebar__bar span {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+  transition: width 0.3s ease;
+}
+
+.mt-drawer__panel {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0));
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 860px) {
+  .mt-content {
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .mt-main {
+    padding-top: 20px;
+  }
+  .mt-article__title {
+    margin-bottom: 16px;
+  }
+  .mt-h2 {
+    margin-top: 12px;
+  }
+  .mt-pager {
+    margin-top: 40px;
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  .sp .mt-pager__link {
+    min-height: 64px;
+  }
+  .mt-hero__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sp .mt-hero__cta .sp-btn {
+    justify-content: center;
+    min-height: 48px;
+  }
+  .mt-difftable table {
+    font-size: var(--text-sm);
+  }
+  .mt-difftable th,
+  .mt-difftable td {
+    padding: 9px 6px;
+  }
+}
+
+@media (max-width: 560px) {
+  /* isian jawaban: kolom penuh, tombol Periksa selebar kartu */
+  .mt-cp__field {
+    flex-basis: 100%;
+  }
+  .sp .mt-cp__row .mt-btn {
+    flex: 1 1 100%;
+    min-height: 48px;
+  }
+  .mt-cp__actions .mt-btn {
+    flex: 1 1 auto;
+  }
+  .mt-cp__keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sp .mt-key {
+    min-width: 0;
+  }
+  /* benar/salah: pernyataan di atas, dua tombol selebar baris di bawahnya */
+  .mt-stmt {
+    padding: 12px;
+  }
+  .mt-stmt__text {
+    flex-basis: 100%;
+  }
+  .mt-seg {
+    width: 100%;
+  }
+  .sp .mt-seg button {
+    flex: 1;
+  }
+  .mt-readout {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mt-readout__item {
+    padding: 7px 9px;
+  }
+  .mt-readout dd {
+    font-size: var(--text-sm);
+  }
+  .mt-lab__head {
+    padding-left: 12px;
+  }
+  .mt-lab__title {
+    font-size: var(--text-xs);
+  }
+  .mt-ball {
+    width: 72px;
+  }
+  .mt-goals {
+    padding: 14px;
+  }
+  .mt-box--pemantik {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mt-readout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* HP dimiringkan: layar pendek, papan tidak perlu menempel */
+@media (max-height: 520px) and (orientation: landscape) {
+  .mt-lab__stage:has(.mt-boardbox) {
+    position: static;
+  }
+  .mt-boardbox {
+    height: auto;
+    aspect-ratio: 1 / 1;
+    max-height: 82vh;
+    max-height: 82svh;
+  }
+  .mt-mobilebar {
+    position: static;
+  }
+}
+
+/* Elemen yang difokuskan keyboard layar tidak boleh tertutup bilah menempel */
+.mt-cp__field,
+.mt-choice__item,
+.mt-stmt {
+  scroll-margin-top: 220px;
+  scroll-margin-bottom: 120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-mobilebar__bar span {
+    transition: none;
+  }
+}
+
+/* Rumus sebaris jangan terpotong di tanda "=" atau "+" (mis. y = / x²) */
+.mt-rich .katex {
+  display: inline-block;
+  max-width: 100%;
+  white-space: nowrap; /* KaTeX hanya memasangnya pada rumus tampilan */
+}
+.mt-rich .katex-display > .katex {
+  display: block;
+}

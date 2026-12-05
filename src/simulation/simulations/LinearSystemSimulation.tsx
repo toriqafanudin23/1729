@@ -90,7 +90,7 @@ const colors = {
   opt: "#c28a00",
   optDark: "#7a5a00",
   vertex: "#262624",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -233,7 +233,7 @@ function removeEl(board: SimBoard, el: JEl) {
   }
 }
 
-const HALO = "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;";
+const HALO = "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;";
 
 /* ───────── Kolom koefisien dengan tombol − / + ───────── */
 
@@ -526,11 +526,11 @@ export function LinearSystemSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = create(
       "axis",
@@ -538,7 +538,7 @@ export function LinearSystemSimulation() {
         [0, 0],
         [1, 0],
       ],
-      { ...axisStyle, name: "x", label: { position: "rt", offset: [-14, 14], fontSize: 13 }, ticks },
+      { ...axisStyle, name: "x", label: { position: "rt", offset: [-14, 14], fontSize: 15 }, ticks },
     ) as AxisEl;
     const yAxis = create(
       "axis",
@@ -546,7 +546,7 @@ export function LinearSystemSimulation() {
         [0, 0],
         [0, 1],
       ],
-      { ...axisStyle, name: "y", label: { position: "rt", offset: [12, -14], fontSize: 13 }, ticks },
+      { ...axisStyle, name: "y", label: { position: "rt", offset: [12, -14], fontSize: 15 }, ticks },
     ) as AxisEl;
     sceneRef.current = { grid, axes: [xAxis, yAxis] };
   };
@@ -653,7 +653,7 @@ export function LinearSystemSimulation() {
     ) =>
       add(
         create("text", [x, y, text], {
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: hex,
           anchorX: "left",
           anchorY: "bottom",
@@ -748,7 +748,7 @@ export function LinearSystemSimulation() {
           }
         }
         marker(pt.x, pt.y, colors.inter, pointSize + 2);
-        if (pointLabels) label(pt.x, pt.y, ptText(pt), colors.inter, { fontSize: 13 });
+        if (pointLabels) label(pt.x, pt.y, ptText(pt), colors.inter, { fontSize: 15 });
       });
     }
 
@@ -820,7 +820,7 @@ export function LinearSystemSimulation() {
           "text",
           [() => h.X(), () => h.Y(), () => `z = ${fmtN(kRef.current)}`],
           {
-            fontSize: 13,
+            fontSize: 15,
             strokeColor: colors.optDark,
             anchorX: "left",
             anchorY: "bottom",
@@ -983,6 +983,7 @@ export function LinearSystemSimulation() {
   return (
     <SimulationShell
       title="Persamaan, pertidaksamaan, dan program linear"
+      className="sim--roomy"
       toggles={
         <>
           <SimToggle
@@ -1333,14 +1334,14 @@ export function LinearSystemSimulation() {
       }
       notes={
         mode === "spldv" ? (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.inter }}>Titik potong: </strong>
             penyelesaian SPLDV adalah titik potong dua garis. Garis putus-putus merah dari titik
             potong menunjukkan nilai x (pada sumbu-x) dan nilai y (pada sumbu-y). Dua garis bisa
             berpotongan, sejajar, atau berimpit.
           </p>
         ) : mode === "ptlsv" ? (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.region }}>Daerah hasil: </strong>
             irisan semua sisi yang memenuhi tiap pertidaksamaan. Tanda <SimMath tex="<" /> atau{" "}
             <SimMath tex=">" /> memakai garis putus-putus (garis tidak ikut), tanda{" "}
@@ -1348,7 +1349,7 @@ export function LinearSystemSimulation() {
             penuh.
           </p>
         ) : (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.opt }}>Garis selidik: </strong>
             geser garis <SimMath tex="z=k" /> sejajar dirinya sendiri. Titik terakhir di daerah layak
             yang disentuh garis itu adalah titik {goalWord}.

@@ -1,0 +1,126 @@
+/* ------------------------------------------------------ Isian singkat --- */
+
+.lt-short {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+.lt-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  font: inherit;
+  font-size: var(--text-base);
+  color: var(--ink);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.lt-input::placeholder {
+  color: var(--soft);
+}
+.lt-input:hover {
+  border-color: var(--mute);
+}
+.lt-input:focus {
+  border-color: var(--ink);
+}
+.lt-input.is-benar {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.lt-input.is-salah {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+
+/* -------------------------------------------------------------- Feedback --- */
+
+.lt-feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+.lt-feedback__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--color-white);
+}
+.lt-feedback--ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+  color: var(--ok);
+}
+.lt-feedback--ok .lt-feedback__icon {
+  background: var(--ok);
+}
+.lt-feedback--bad {
+  background: var(--bad-bg);
+  border-color: var(--bad-line);
+  color: var(--bad);
+}
+.lt-feedback--bad .lt-feedback__icon {
+  background: var(--bad);
+}
+.lt-feedback--warn {
+  background: var(--wash);
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+.lt-feedback--warn .lt-feedback__icon {
+  background: var(--mute);
+}
+
+.lt-note {
+  margin-top: 16px;
+  font-size: var(--text-sm);
+  color: var(--mute);
+}
+
+/* ------------------------------------------------------------ Pembahasan --- */
+
+.lt-expl {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.lt-expl summary {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  transition: border-color 0.18s ease;
+}
+.lt-expl summary:hover {
+  border-color: var(--ink);
+}
+.lt-expl__body {
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--wash);
+  font-size: var(--text-base);
+}
+

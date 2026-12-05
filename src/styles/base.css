@@ -1,0 +1,56 @@
+/* ==========================================================================
+   Dasar bersama: reset yang dulu diulang di tiap halaman.
+   Dimuat dari index.css, sebelum CSS halaman.
+   ========================================================================== */
+
+/* Gulir halus hanya bila pengguna tidak meminta gerak dikurangi. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Akar tiap halaman/kit: .lp landing, .sp toko/umum, .lt soal, .lk katalog soal, .sim simulasi */
+.lp,
+.sp,
+.lt,
+.lk,
+.sim {
+  -webkit-font-smoothing: antialiased;
+}
+
+.lp *,
+.lp *::before,
+.lp *::after,
+.sp *,
+.sp *::before,
+.sp *::after,
+.lt *,
+.lt *::before,
+.lt *::after,
+.lk *,
+.lk *::before,
+.lk *::after,
+.sim *,
+.sim *::before,
+.sim *::after {
+  box-sizing: border-box;
+}
+
+/* Gerak dikurangi. !important disengaja: layer base paling rendah, tetapi
+   untuk deklarasi !important urutannya terbalik, jadi aturan ini mengalahkan
+   semua transisi/animasi di layer lain dan gaya inline. */
+/* stylelint-disable declaration-no-important -- gerak dikurangi: harus mengalahkan semua layer dan inline */
+@media (prefers-reduced-motion: reduce) {
+  .sim *,
+  .ds-deck * {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .sp *,
+  .lt * {
+    transition: none !important;
+  }
+}
+/* stylelint-enable declaration-no-important */

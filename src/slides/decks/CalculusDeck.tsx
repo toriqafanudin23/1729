@@ -84,7 +84,7 @@ function LimitSlide() {
       copy={<>
         <p className="ds-math">{tex(String.raw`f(x)=\dfrac{x^{2}-4}{x-2}`)}</p>
         <p>Limit bertanya: f(x) <b>menuju</b> ke mana saat x mendekati 2, bukan berapa f(2).</p>
-        <p className="fragment">Dari <b style={{ color: C.blue }}>kiri</b> dan <b style={{ color: C.orange }}>kanan</b>, x makin dekat ke 2.</p>
+        <p className="fragment">Dari <b className="u-c-blue">kiri</b> dan <b className="u-c-orange">kanan</b>, x makin dekat ke 2.</p>
         <p className="fragment">Nilai f(x) ikut merapat ke satu angka.</p>
         <p className="fragment">Keduanya menuju <b>4</b>, padahal f(2) tak terdefinisi (lingkaran kosong). Maka {tex(String.raw`\lim_{x\to2}f(x)=4`)}.</p>
       </>}
@@ -94,8 +94,8 @@ function LimitSlide() {
           <Range label={tex(String.raw`\delta=|x-2|`)} value={e} min={-3} max={0.3} step={0.05} onChange={setE} color={C.ink} shown={fmt(dl, dec > 3 ? 3 : 2)} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.blue }}>x = {fmt(xl, dec)} → f(x) = {g(xl)}</span><br />
-          <span style={{ color: C.orange }}>x = {fmt(xr, dec)} → f(x) = {g(xr)}</span>
+          <span className="u-c-blue">x = {fmt(xl, dec)} → f(x) = {g(xl)}</span><br />
+          <span className="u-c-orange">x = {fmt(xr, dec)} → f(x) = {g(xr)}</span>
         </div>
       </>}
     />
@@ -136,7 +136,7 @@ function EpsilonSlide() {
       eyebrow="02 · Limit (ε–δ)"
       title="Tantangan ε–δ"
       copy={<>
-        <p>Penantang memilih <b style={{ color: C.teal }}>pita ε</b> setipis apa pun. Tugas Anda: pilih <b style={{ color: C.orange }}>jendela δ</b> sehingga grafik di dalam jendela tidak keluar pita.</p>
+        <p>Penantang memilih <b className="u-c-teal">pita ε</b> setipis apa pun. Tugas Anda: pilih <b className="u-c-orange">jendela δ</b> sehingga grafik di dalam jendela tidak keluar pita.</p>
         <p className="ds-math">{tex(String.raw`0<|x-a|<\delta\ \Rightarrow\ |f(x)-L|<\varepsilon`)}</p>
         <p className="fragment">Persempit ε. Selalu ada δ yang cukup kecil? Itulah arti limit ada.</p>
       </>}
@@ -183,7 +183,7 @@ function SecantSlide() {
       eyebrow="03 · Turunan"
       title="Dari garis potong ke garis singgung"
       copy={<>
-        <p>Kemiringan garis <b style={{ color: C.orange }}>P–Q</b> adalah laju perubahan rata-rata:</p>
+        <p>Kemiringan garis <b className="u-c-orange">P–Q</b> adalah laju perubahan rata-rata:</p>
         <p className="ds-math">{tex(String.raw`m_{PQ}=\dfrac{f(x+h)-f(x)}{h}`)}</p>
         <p className="fragment">Biarkan Q merapat ke P: h mengecil.</p>
         <p className="fragment">Garis potong hampir menimpa garis singgung (putus-putus).</p>
@@ -197,7 +197,7 @@ function SecantSlide() {
           <Range label={tex("h")} value={e} min={-3} max={0.3} step={0.05} onChange={setE} color={C.orange} shown={fmt(h, h < 0.01 ? 3 : 2)} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.orange }}>m<sub>PQ</sub> = {fmt(msec, 4)}</span> · f′(x) = {fmt(mtan, 4)} · selisih {fmt(Math.abs(msec - mtan), 4)}
+          <span className="u-c-orange">m<sub>PQ</sub> = {fmt(msec, 4)}</span> · f′(x) = {fmt(mtan, 4)} · selisih {fmt(Math.abs(msec - mtan), 4)}
         </div>
       </>}
     />
@@ -248,7 +248,7 @@ function DerivativeSlide() {
       eyebrow="04 · Fungsi turunan"
       title="Kemiringan menjadi grafik"
       copy={<>
-        <p>Di setiap x, tinggi kurva <b style={{ color: C.violet }}>ungu</b> adalah kemiringan kurva <b>hitam</b> di x yang sama.</p>
+        <p>Di setiap x, tinggi kurva <b className="u-c-violet">ungu</b> adalah kemiringan kurva <b>hitam</b> di x yang sama.</p>
         <p className="fragment">Tekan →: titik meluncur dan jejak f′ tergambar.</p>
         <p className="fragment">Saat garis singgung <b>datar</b>, kurva ungu memotong sumbu x. Di situlah puncak dan lembah.</p>
         <p className="fragment">Hijau = naik (f′ &gt; 0), merah = turun (f′ &lt; 0).</p>
@@ -258,7 +258,7 @@ function DerivativeSlide() {
         <Chips value={fn} onPick={(k) => { setFn(k); }} items={fnItems(["cubic", "sin"])} />
         <div className="ds-controls">
           <Range label={tex("x")} value={x} min={-2.2} max={2.2} step={0.05} onChange={(v) => { setPlay(false); xr.current = v; setX(v); }} color={C.ink} />
-          <div style={{ alignSelf: "end" }}><Btn onClick={() => { xr.current = -2.2; setX(-2.2); setPlay(true); }}>Putar ulang</Btn></div>
+          <div className="u-self-end"><Btn onClick={() => { xr.current = -2.2; setX(-2.2); setPlay(true); }}>Putar ulang</Btn></div>
         </div>
         <div className="ds-read">f′({fmt(x, 2)}) = {fmt(m, 2)} · <span style={{ color: state[1] }}>{state[0]}</span></div>
       </>}
@@ -276,7 +276,7 @@ function ClosingSlide() {
         <p>Limit: nilai yang <b>didekati</b>. Turunan: limit dari laju perubahan rata-rata.</p>
         <p className="fragment">Kini keduanya bukan lagi rumus asing, tetapi sesuatu yang pernah Anda <b>gerakkan sendiri</b>.</p>
       </>}
-      stage={<div className="ds-read ds-math" style={{ maxWidth: 560, display: "grid", gap: 18 }}>
+      stage={<div className="ds-read ds-math u-maxw-560 u-grid u-gap-18">
         {tex(String.raw`\lim_{x\to a}f(x)=L`)}
         {tex(String.raw`f'(x)=\lim_{h\to0}\dfrac{f(x+h)-f(x)}{h}`)}
       </div>}

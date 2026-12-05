@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { Link } from "react-router-dom";
+import { Lightbulb } from "lucide-react";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { CATALOG_PATH, SIMULATIONS, findSimulation, simulationPath } from "./simulations";
@@ -55,19 +56,11 @@ export default function SimulationPage({ slug }: { slug?: string }) {
           <h1 className="sp-h1 sp-h1--sm">{sim.title}</h1>
           <p className="sp-sim__summary">{sim.summary}</p>
           <p className="sp-sim__tip">
-            <strong>Tips mengajar:</strong> tekan tombol layar penuh untuk proyektor, geser titik atau slider sambil
-            bertanya kepada siswa, dan gunakan tombol atur ulang untuk mengulang dari awal.
+            <Lightbulb size={14} aria-hidden="true" />
+            <span>
+              <strong>Tips:</strong> layar penuh untuk proyektor, geser slider sambil bertanya, atur ulang untuk mulai lagi.
+            </span>
           </p>
-          {sim.slug === "fungsi-kuadrat" && (
-            <a
-              href="https://classroom.google.com/c/ODc0MDg4MzY3MjM0?cjc=6nhuoks6"
-              target="_blank"
-              rel="noreferrer"
-              className="sp-classroom-link"
-            >
-              Pembelajaran terintegrasi di Google Classroom <span aria-hidden>↗</span>
-            </a>
-          )}
         </div>
 
         <div className="sp-stage">
@@ -77,21 +70,23 @@ export default function SimulationPage({ slug }: { slug?: string }) {
         </div>
 
         <section className="sp-below" aria-label="Tentang simulasi">
-          <div>
-            <h2 className="sp-h3">Konsep yang dipelajari</h2>
-            <ul className="sp-tags">
-              {sim.concepts.map((c) => (
-                <li key={c}>{c}</li>
-              ))}
-            </ul>
-          </div>
-
-          {CP_SIMULASI[sim.slug] && (
+          <div className="sp-below__top">
             <div>
-              <h2 className="sp-h3">Capaian Pembelajaran</h2>
-              <CpList tags={CP_SIMULASI[sim.slug]} />
+              <h2 className="sp-h3">Konsep yang dipelajari</h2>
+              <ul className="sp-tags">
+                {sim.concepts.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
             </div>
-          )}
+
+            {CP_SIMULASI[sim.slug] && (
+              <div>
+                <h2 className="sp-h3">Capaian Pembelajaran</h2>
+                <CpList tags={CP_SIMULASI[sim.slug]} />
+              </div>
+            )}
+          </div>
 
           {others.length > 0 && (
             <div>

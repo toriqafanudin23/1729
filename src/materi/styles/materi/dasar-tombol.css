@@ -1,0 +1,75 @@
+/* ==========================================================================
+   1729 — Materi (bacaan + simulasi + cek poin)
+   Token warna, huruf, dan jarak mengikuti .sp (pages/pages.css).
+   Semua kelas berawalan `mt-`.
+   ========================================================================== */
+
+.mt-landing,
+.mt-page {
+  --warn: var(--color-warn);
+  --warn-bg: var(--color-warn-bg);
+  --warn-line: var(--color-warn-line);
+  --read: 42rem;
+  --rail: 288px;
+  --nav-h: var(--header-h);
+}
+
+.mt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------- Tombol --- */
+
+.sp .mt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--ink);
+  font: 500 var(--text-sm)/1 var(--sans);
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.sp .mt-btn:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.sp .mt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sp .mt-btn--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-white);
+}
+.sp .mt-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.sp .mt-btn--ghost {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: var(--text-sm);
+}
+.sp .mt-btn--quiet {
+  min-height: 36px;
+  padding: 0 12px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--mute);
+  font-size: var(--text-xs);
+}
+.sp .mt-btn--quiet:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}

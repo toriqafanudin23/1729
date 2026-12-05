@@ -1,3 +1,4 @@
+@layer components {
 /* ==========================================================================
    1729 Slides — landing/katalog (.sl-*) dan halaman presentasi (.sp-*)
    Bergantung pada variabel dan kelas dasar di LandingPage.css (.lp, .lp-*).
@@ -15,15 +16,14 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: #fff;
+  background: var(--color-white);
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  border-radius: var(--radius-lg);
+  transition: border-color 0.18s ease, transform 0.18s ease;
 }
 a.sl-card:hover {
   border-color: var(--ink);
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px -22px rgba(20, 20, 19, 0.35);
 }
 a.sl-card:focus-visible {
   outline: 2px solid var(--ink);
@@ -49,7 +49,7 @@ a.sl-card:focus-visible {
 .sl-card__meta {
   display: flex;
   gap: 14px;
-  font: 12px var(--mono);
+  font: var(--text-xs) var(--mono);
   color: var(--soft);
 }
 .sl-card__meta span:nth-child(2) {
@@ -61,7 +61,7 @@ a.sl-card:focus-visible {
   color: var(--ink);
 }
 .sl-card__summary {
-  font-size: 15px;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 .sl-chips {
@@ -74,11 +74,11 @@ a.sl-card:focus-visible {
 }
 .sl-chip {
   padding: 3px 10px;
-  font-size: 12.5px;
+  font-size: var(--text-xs);
   color: var(--text);
   background: var(--wash);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: var(--radius-full);
 }
 .sl-card__foot {
   display: flex;
@@ -89,11 +89,11 @@ a.sl-card:focus-visible {
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid var(--line);
-  font: 12px var(--mono);
+  font: var(--text-xs) var(--mono);
   color: var(--mute);
 }
 .sl-card__go {
-  font: 500 14px var(--sans);
+  font: 500 var(--text-sm) var(--sans);
   color: var(--ink);
   transition: transform 0.18s ease;
 }
@@ -123,11 +123,11 @@ a.sl-card:hover .sl-card__go {
   align-items: center;
   gap: 16px;
   padding: 16px 0;
-  border-bottom: 1px solid #3d3d3a;
+  border-bottom: 1px solid var(--color-body);
   font-size: clamp(16px, 1.5vw, 18px);
 }
 .sl-key:first-child {
-  border-top: 1px solid #3d3d3a;
+  border-top: 1px solid var(--color-body);
 }
 .sl-key__caps {
   display: flex;
@@ -137,12 +137,12 @@ a.sl-card:hover .sl-card__go {
   min-width: 36px;
   padding: 4px 10px;
   text-align: center;
-  font: 500 14px var(--mono);
-  color: #fff;
-  background: #30302e;
-  border: 1px solid #5e5d59;
+  font: 500 var(--text-sm) var(--mono);
+  color: var(--color-white);
+  background: var(--color-ink-soft);
+  border: 1px solid var(--color-slate);
   border-bottom-width: 3px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 /* ============================ Halaman presentasi ============================ */
@@ -159,7 +159,7 @@ a.sl-card:hover .sl-card__go {
 .sp-crumb {
   display: flex;
   gap: 8px;
-  font: 12px var(--mono);
+  font: var(--text-xs) var(--mono);
   color: var(--mute);
 }
 .sp-crumb a:hover {
@@ -182,9 +182,9 @@ a.sl-card:hover .sl-card__go {
 .sp-head .lp-btn kbd {
   margin-left: 4px;
   padding: 2px 6px;
-  font: 500 12px var(--mono);
+  font: 500 var(--text-xs) var(--mono);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  border-radius: 5px;
+  border-radius: var(--radius-sm);
 }
 
 /* panggung = elemen yang dibuat layar penuh */
@@ -208,7 +208,7 @@ a.sl-card:hover .sl-card__go {
 .sp-stage.is-fake {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: var(--z-modal);
   width: 100%;
   height: 100dvh;
 }
@@ -217,30 +217,30 @@ a.sl-card:hover .sl-card__go {
   place-items: center;
   width: 100%;
   aspect-ratio: 16 / 9;
-  font: 14px var(--mono);
+  font: var(--text-sm) var(--mono);
   color: var(--mute);
   background: var(--wash);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
 }
 .sp-exit {
   position: absolute;
   top: 14px;
   right: 14px;
-  z-index: 30;
+  z-index: var(--z-fixed);
   display: inline-flex;
   align-items: center;
   gap: 8px;
   height: 38px;
   padding: 0 14px;
-  font: 500 14px var(--sans);
-  color: #fff;
+  font: 500 var(--text-sm) var(--sans);
+  color: var(--color-white);
   cursor: pointer;
   background: rgba(20, 20, 19, 0.72);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   transition: opacity 0.25s ease;
 }
 .sp-exit:hover {
@@ -251,7 +251,7 @@ a.sl-card:hover .sl-card__go {
   pointer-events: none;
 }
 .sp-exit:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid var(--color-white);
   outline-offset: 2px;
 }
 
@@ -260,17 +260,17 @@ a.sl-card:hover .sl-card__go {
   flex-wrap: wrap;
   gap: 8px 22px;
   margin: 18px 0 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--mute);
 }
 .sp-hint kbd {
   padding: 1px 7px;
-  font: 500 12px var(--mono);
+  font: 500 var(--text-xs) var(--mono);
   color: var(--ink);
   background: var(--wash);
   border: 1px solid var(--line-strong);
   border-bottom-width: 2px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 @media (min-width: 861px) {
   .sp-hint__phone {
@@ -292,7 +292,7 @@ a.sl-card:hover .sl-card__go {
 }
 .sp-about__meta {
   margin-top: 16px;
-  font: 12px var(--mono);
+  font: var(--text-xs) var(--mono);
   color: var(--mute);
 }
 .sp-others {
@@ -309,4 +309,5 @@ a.sl-card:hover .sl-card__go {
   .sl-key {
     grid-template-columns: 120px 1fr;
   }
+}
 }

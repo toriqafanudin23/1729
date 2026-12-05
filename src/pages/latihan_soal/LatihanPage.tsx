@@ -4,7 +4,7 @@ import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { latihanSeo } from "../../seoText";
 import { useSeo } from "../../useSeo";
-import "katex/dist/katex.min.css";
+import "../../styles/vendor-katex.css";
 import "./styles/LatihanPage.css";
 import { SectionBlock } from "./components/SectionBlock";
 import { ScoreBar } from "./components/ScoreBar";

@@ -1,0 +1,211 @@
+/* ------------------------------------------------------ Pilihan ganda --- */
+
+.lt-options {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.lt-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
+}
+.lt-opt:hover:not(.is-locked) {
+  border-color: var(--ink);
+  background: var(--wash);
+}
+.lt-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lt-opt__key {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+.lt-opt:hover:not(.is-locked) .lt-opt__key {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.lt-opt__mark {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-align: center;
+}
+
+.lt-opt.is-locked {
+  cursor: default;
+}
+.lt-opt.is-dim {
+  opacity: 0.55;
+}
+.lt-opt.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+.lt-opt.is-correct .lt-opt__key {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: var(--color-white);
+}
+.lt-opt.is-correct .lt-opt__mark {
+  color: var(--ok);
+}
+.lt-opt.is-wrong {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+.lt-opt.is-wrong .lt-opt__key {
+  border-color: var(--bad);
+  background: var(--bad);
+  color: var(--color-white);
+}
+.lt-opt.is-wrong .lt-opt__mark {
+  color: var(--bad);
+}
+
+/* ------------------------------------------------- Tabel pernyataan --- */
+
+.lt-scroll {
+  margin-top: 18px;
+  overflow-x: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+.lt-tf {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.lt-tf th:first-child,
+.lt-tf td:first-child {
+  width: 2.75rem;
+}
+.lt-tf th:nth-child(3),
+.lt-tf th:nth-child(4),
+.lt-tf td:nth-child(3),
+.lt-tf td:nth-child(4) {
+  width: 3.5rem;
+}
+.lt-tf th:last-child,
+.lt-tf td:last-child {
+  width: 2.25rem;
+}
+.lt-tf th {
+  padding: 10px 12px;
+  background: var(--wash);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--mute);
+  text-align: center;
+}
+.lt-tf th:nth-child(2) {
+  text-align: left;
+}
+.lt-tf td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  vertical-align: middle;
+}
+.lt-tf td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+.lt-tf tbody tr:first-child td {
+  border-top: 0;
+}
+.lt-tf__no {
+  width: 3rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--soft);
+}
+.lt-tf__pick {
+  width: 4.5rem;
+  text-align: center;
+}
+.lt-tf__res {
+  width: 2.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+.lt-tf tr.is-correct {
+  background: var(--ok-bg);
+}
+.lt-tf tr.is-correct .lt-tf__res {
+  color: var(--ok);
+}
+.lt-tf tr.is-wrong {
+  background: var(--bad-bg);
+}
+.lt-tf tr.is-wrong .lt-tf__res {
+  color: var(--bad);
+}
+
+.lt-tf__pick label {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+.lt-tf__pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.lt-dot {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: border-color 0.16s ease;
+}
+.lt-tf__pick label:hover .lt-dot {
+  border-color: var(--ink);
+}
+.lt-tf__pick input:checked + .lt-dot {
+  border-color: var(--ink);
+}
+.lt-tf__pick input:checked + .lt-dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.lt-tf__pick input:disabled + .lt-dot {
+  opacity: 0.8;
+}
+.lt-tf__pick input:disabled ~ * {
+  cursor: default;
+}
+
+.lt-actions {
+  display: flex;
+  margin-top: 14px;
+}

@@ -1,0 +1,313 @@
+/* ───────── Layar sangat pendek (ponsel lanskap kecil) ───────── */
+
+@media (orientation: landscape) and (max-height: 380px) {
+  .sim {
+    --sim-bar-h: 32px;
+    --sim-btn: 28px;
+    --sim-fab: 28px;
+  }
+
+  .sim-section {
+    padding: 4px 8px 5px;
+  }
+
+  .sim-row {
+    min-height: 26px;
+  }
+
+  .sim-range {
+    height: 24px;
+  }
+}
+
+/* ───────── Desktop & tablet lanskap ───────── */
+
+@media (min-width: 900px) and (min-height: 541px) {
+  .sim {
+    --sim-bar-h: 52px;
+    --sim-btn: 40px;
+    --sim-fab: 40px;
+    --sim-ctl: 38px;
+    --sim-track: 5px;
+    --sim-thumb: 20px;
+    --sim-step: 32px;
+    height: auto;
+    font-size: var(--text-sm);
+  }
+
+  .sim-bar {
+    gap: 6px;
+    padding: 0 12px;
+  }
+
+  .sim-btn {
+    padding: 0 12px;
+  }
+
+  .sim-slider + .sim-slider {
+    margin-top: 8px;
+  }
+
+  .sim-btn__label {
+    display: inline;
+  }
+
+  .sim-main {
+    flex: none;
+    height: clamp(460px, 70vh, 700px);
+  }
+
+  .sim-section {
+    padding: 20px 24px 22px;
+  }
+
+  .sim-section__title {
+    margin-bottom: 10px;
+    font-size: var(--text-xs);
+  }
+
+  .sim-row {
+    min-height: 42px;
+  }
+
+  /* Dua baris: label di atas, − slider + di bawah */
+  .sim-slider {
+    grid-template-columns: var(--sim-step) minmax(0, 1fr) var(--sim-step);
+    row-gap: 6px;
+    column-gap: 8px;
+    padding: 10px 0;
+  }
+
+  .sim-slider__label {
+    grid-column: 1 / -1;
+    font-size: var(--text-lg);
+  }
+
+  .sim-slider__hint {
+    display: inline;
+    font-size: var(--text-xs);
+  }
+
+  .sim-range {
+    height: 34px;
+  }
+
+  .sim-overlay {
+    top: 14px;
+    left: 14px;
+    padding: 7px 16px;
+    font-size: clamp(19px, 1.9vw, 28px);
+  }
+
+  .sim-fabs {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .sim-popover {
+    right: 8px;
+  }
+
+  .sim-notes {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 16px 20px;
+    list-style: none;
+    border-top: 1px solid var(--sim-border);
+    background: var(--sim-surface-alt);
+    color: var(--sim-muted);
+    font-size: var(--text-sm);
+    line-height: 1.65;
+  }
+
+  .sim-notes > * {
+    padding-left: 0;
+  }
+}
+
+/* ───────── Potret: grafik di atas, panel di bawah ───────── */
+
+@media (orientation: portrait) and (max-width: 899px) {
+  .sim {
+    height: auto;
+  }
+
+  .sim-rotate {
+    display: block;
+  }
+
+  .sim-main {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sim-stage {
+    order: -1;
+    height: clamp(260px, 50dvh, 440px);
+  }
+
+  .sim-panel {
+    overflow: visible;
+    border-top: 1px solid var(--sim-border);
+    border-right: 0;
+  }
+
+  .sim-section--sticky {
+    position: static;
+  }
+
+  .sim-slider {
+    grid-template-columns: 64px var(--sim-step) minmax(0, 1fr) var(--sim-step);
+  }
+}
+
+/* ───────── Layar penuh: grafik 100%, panel mengambang ───────── */
+
+.sim.is-fs {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  width: 100vw;
+  height: 100dvh;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+    env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  border: 0;
+  border-radius: 0;
+}
+
+.sim.is-fs .sim-main {
+  flex: 1 1 auto;
+  height: auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sim.is-fs .sim-stage {
+  height: auto;
+  order: 0;
+}
+
+.sim.is-fs .sim-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-panel);
+  width: min(300px, 62%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid var(--sim-border);
+  border-top: 0;
+}
+
+.sim.is-fs .sim-section--sticky {
+  position: sticky;
+}
+
+.sim.is-fs .sim-notes {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 541px) {
+  .sim.is-fs .sim-panel {
+    width: min(360px, 40%);
+  }
+}
+
+/* ───────── Tablet layar sentuh (lanskap): target sentuh 44px ───────── */
+
+@media (min-width: 900px) and (min-height: 541px) and (pointer: coarse) {
+  .sim {
+    --sim-bar-h: 56px;
+    --sim-btn: 44px;
+    --sim-fab: 44px;
+    --sim-ctl: 42px;
+  }
+}
+
+
+/* ───────── Varian lega (sim--roomy): font tidak kecil, tampilan bersih ─────────
+   Dipakai simulasi Fungsi Kuadrat. Hanya layar lebar; ponsel tetap padat. */
+
+.sim--roomy .sim-step-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sim--roomy .sim-step-row__label {
+  flex: 0 0 auto;
+  color: var(--sim-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.sim--roomy .sim-step-row .sim-seg {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 900px) and (min-height: 541px) {
+  .sim--roomy {
+    font-size: 15px;
+  }
+
+  .sim--roomy .sim-main {
+    height: clamp(520px, 76vh, 740px);
+  }
+
+  .sim--roomy .sim-section {
+    padding: 18px 22px 20px;
+  }
+
+  .sim--roomy .sim-section__title,
+  .sim--roomy .sim-hint,
+  .sim--roomy .sim-btn__label,
+  .sim--roomy .sim-seg__btn,
+  .sim--roomy .sim-step-row__label,
+  .sim--roomy .sim-slider__hint {
+    font-size: 14px;
+  }
+
+  .sim--roomy .sim-slider__label {
+    flex-wrap: wrap;
+    row-gap: 0;
+    font-size: 22px;
+    white-space: normal;
+  }
+
+  .sim--roomy .sim-slider {
+    padding: 8px 0;
+  }
+
+  .sim--roomy .sim-row {
+    min-height: 38px;
+  }
+
+  .sim--roomy .sim-row__body {
+    font-size: 16px;
+  }
+
+  /* Rumus di atas grafik: tanpa bingkai dan latar */
+  .sim--roomy .sim-overlay {
+    border: 0;
+    background: transparent;
+    padding: 4px 6px;
+    font-size: clamp(22px, 2.2vw, 30px);
+  }
+
+  .sim--roomy .sim-overlay--caption {
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  /* Catatan di bawah grafik: teks biasa, lega */
+  .sim--roomy .sim-notes {
+    gap: 14px;
+    padding: 24px 28px 28px;
+    border-top: 0;
+    background: var(--sim-surface);
+    color: var(--sim-text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}

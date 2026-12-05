@@ -1,0 +1,220 @@
+/* ------------------------------------------------------------ Sections --- */
+
+.lp-section {
+  padding: clamp(56px, 8vw, 112px) 0;
+}
+
+.lp-section--wash {
+  background: var(--wash);
+}
+
+.lp-h2 {
+  max-width: 20em;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lp-sub {
+  max-width: 38em;
+  margin-top: 16px;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.65;
+  color: var(--text);
+}
+
+.lp-statement {
+  max-width: 18em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(30px, 5vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.lp-statement span {
+  color: var(--soft);
+}
+
+/* ------------------------------------------------------------ Features --- */
+
+.lp-features {
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.lp-feature {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: clamp(28px, 6vw, 80px);
+  align-items: center;
+  padding: clamp(32px, 5vw, 64px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.lp-feature:nth-child(even) .lp-feature__text {
+  order: 2;
+}
+
+.lp-feature__tag {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--accent-hover);
+}
+
+.lp-feature h3 {
+  margin: 10px 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.lp-feature__text > p:not(.lp-feature__tag) {
+  max-width: 28em;
+  margin-bottom: 22px;
+}
+
+.lp-link {
+  display: inline-block;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% 1px no-repeat;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-size 0.3s ease, color 0.18s ease;
+}
+.lp-link:hover {
+  background-size: 100% 1px;
+  color: var(--accent-hover);
+}
+
+@media (max-width: 860px) {
+  .lp-feature {
+    grid-template-columns: 1fr;
+  }
+  .lp-feature:nth-child(even) .lp-feature__text {
+    order: 0;
+  }
+}
+
+/* ----------------------------------------------------------------- Why --- */
+
+.lp-section--ink {
+  background: var(--ink);
+  color: var(--color-line-strong);
+}
+.lp-section--ink .lp-eyebrow {
+  color: var(--soft);
+}
+.lp-section--ink .lp-h2 {
+  color: var(--color-white);
+}
+
+.lp-why {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: clamp(32px, 7vw, 96px);
+  align-items: start;
+}
+
+.lp-why__body {
+  display: grid;
+  gap: 24px;
+  font-size: clamp(16px, 1.5vw, 18px);
+}
+
+.lp-eq {
+  padding: 22px 0;
+  border-block: 1px solid var(--color-body);
+  font-family: var(--serif);
+  font-size: clamp(24px, 3.4vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--color-white);
+}
+
+@media (max-width: 860px) {
+  .lp-why {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------- Principles --- */
+
+.lp-principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: 32px;
+}
+
+.lp-principle {
+  padding-top: 20px;
+  border-top: 1px solid var(--ink);
+}
+.lp-principle__no {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--soft);
+}
+.lp-principle h3 {
+  margin: 10px 0 8px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .lp-principles {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------- Final --- */
+
+.lp-final {
+  text-align: center;
+}
+.lp-final .lp-h2,
+.lp-final .lp-lead {
+  margin-inline: auto;
+}
+.lp-final .lp-lead {
+  margin-top: 16px;
+}
+
+/* --------------------------------------------------- Animasi saat scroll --- */
+
+/* Kelas .lp--reveal dipasang oleh JavaScript (useScrollReveal), jadi tanpa JS
+   atau dengan "kurangi gerakan" semua konten tetap tampil apa adanya. */
+.lp--reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms),
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.lp--reveal [data-reveal="fade"] {
+  transform: scale(0.97);
+}
+.lp--reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp .lp-btn,
+  .lp .lp-link {
+    transition: none;
+  }
+}

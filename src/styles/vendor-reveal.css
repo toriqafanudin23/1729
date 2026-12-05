@@ -1,0 +1,2 @@
+/* Reveal.js masuk layer vendor (lihat urutan layer di index.css). */
+@import "reveal.js/reveal.css" layer(vendor);

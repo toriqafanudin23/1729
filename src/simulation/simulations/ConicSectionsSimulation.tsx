@@ -90,7 +90,7 @@ const colors = {
   directrix: "#c28a00",
   tangent: "#5e7347",
   guide: "#8f8d85",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -350,11 +350,11 @@ export function ConicSectionsSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -365,7 +365,7 @@ export function ConicSectionsSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -378,7 +378,7 @@ export function ConicSectionsSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -552,12 +552,12 @@ export function ConicSectionsSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: color,
           highlight: false,
           fixed: true,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         },
       ) as unknown as Settable;
       return { point, label };
@@ -827,6 +827,7 @@ export function ConicSectionsSimulation() {
   return (
     <SimulationShell
       title="Simulasi irisan kerucut"
+      className="sim--roomy"
       onReset={resetParams}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -1168,7 +1169,7 @@ export function ConicSectionsSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: info.color }}>Definisi fokus–direktriks: </strong>
             titik <SimMath tex="P" /> pada irisan kerucut memenuhi{" "}
             <SimMath tex={String.raw`PF=e\cdot d`} />, dengan{" "}
@@ -1176,14 +1177,14 @@ export function ConicSectionsSimulation() {
             simulasi ini{" "}
             <SimMath tex={String.raw`r=\dfrac{\ell}{1-e\cos\theta}`} />.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.l }}>Pengaruh e: </strong>
             <SimMath tex="e=0" /> lingkaran, <SimMath tex="0<e<1" /> elips,{" "}
             <SimMath tex="e=1" /> parabola, dan <SimMath tex="e>1" /> hiperbola.
             Geser <SimMath tex="e" /> perlahan atau tekan Animasikan e untuk
             melihat satu jenis berubah menjadi jenis berikutnya.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.t }}>Titik P: </strong>
             geser <SimMath tex={String.raw`\theta`} /> atau ketuk kurva untuk
             memindahkan <SimMath tex="P" />. Perhatikan bahwa{" "}

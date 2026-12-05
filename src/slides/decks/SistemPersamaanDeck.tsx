@@ -98,8 +98,8 @@ function IsLinearSlide() {
       copy={<>
         <p>Tiap suku berupa <b>konstanta</b> atau konstanta × <b>satu variabel berpangkat satu</b>.</p>
         <p className="ds-math">{tex(String.raw`ax+b=0\qquad ax+by=c`)}</p>
-        <p className="fragment">Grafiknya selalu <b style={{ color: C.teal }}>garis lurus</b>.</p>
-        <p className="fragment">Pangkat dua, perkalian variabel, atau variabel di penyebut membuat grafiknya <b style={{ color: C.red }}>melengkung</b>.</p>
+        <p className="fragment">Grafiknya selalu <b className="u-c-teal">garis lurus</b>.</p>
+        <p className="fragment">Pangkat dua, perkalian variabel, atau variabel di penyebut membuat grafiknya <b className="u-c-red">melengkung</b>.</p>
       </>}
       stage={<>
         <SimBoard bbox={B8} params={{ k }} build={buildLB} maxH={340} />
@@ -163,7 +163,7 @@ function BalanceSlide() {
           <Range label={tex("x")} value={x} min={-2} max={12} step={0.5} onChange={setX} color={C.ink} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.blue }}>kiri = {n(L)}</span> · <span style={{ color: C.orange }}>kanan = {n(c)}</span> ·{" "}
+          <span className="u-c-blue">kiri = {n(L)}</span> · <span className="u-c-orange">kanan = {n(c)}</span> ·{" "}
           {Math.abs(L - c) < 1e-9 ? <span className="ds-ok">seimbang ✓</span> : L > c ? "kiri lebih berat, kecilkan x" : "kanan lebih berat, besarkan x"}
           {step >= 1 && <><br />{lin(a, 0)} = {n(c)} {b < 0 ? "+" : "−"} {n(Math.abs(b))} = {n(c - b)}</>}
           {step >= 2 && <><br />x = {n(c - b)} ÷ {n(a)} = {n(sol)}</>}
@@ -189,7 +189,7 @@ function ThreeSlide() {
       eyebrow="02 · PLSV"
       title="Satu, nol, atau tak hingga"
       copy={<>
-        <p>Gambarkan <b style={{ color: C.blue }}>ruas kiri</b> dan <b style={{ color: C.orange }}>ruas kanan</b> sebagai dua garis. Penyelesaian adalah x di titik temunya.</p>
+        <p>Gambarkan <b className="u-c-blue">ruas kiri</b> dan <b className="u-c-orange">ruas kanan</b> sebagai dua garis. Penyelesaian adalah x di titik temunya.</p>
         <p className="fragment">Berpotongan: <b>satu</b> x. Sejajar: <b>tidak ada</b>. Berimpit: <b>semua</b> x.</p>
         <p className="fragment">Di aljabar, ketiganya terlihat dari hasil akhir: <b>x = bilangan</b>, pernyataan <b>salah</b>, atau pernyataan <b>benar</b>.</p>
       </>}
@@ -267,7 +267,7 @@ function LineSlide() {
         </div>
         <div className="ds-read">
           {lin(a, bb)} = {n(c)} · gradien {bb !== 0 ? n(-a / bb) : "tidak ada (garis tegak)"}<br />
-          {bb !== 0 ? <span style={{ color: C.orange }}>x = {n(t)} → y = {n(y)}: titik ini pada garis</span> : "b = 0: garisnya tegak"}
+          {bb !== 0 ? <span className="u-c-orange">x = {n(t)} → y = {n(y)}: titik ini pada garis</span> : "b = 0: garisnya tegak"}
         </div>
       </>}
     />
@@ -294,9 +294,9 @@ function KindSlide() {
       title="Dua garis, tiga kemungkinan"
       copy={<>
         <p>Penyelesaian SPLDV adalah pasangan (x, y) yang memenuhi <b>kedua</b> persamaan sekaligus.</p>
-        <p className="fragment"><b style={{ color: C.teal }}>Berpotongan</b>: tepat satu penyelesaian.</p>
-        <p className="fragment"><b style={{ color: C.red }}>Sejajar</b>: tidak ada penyelesaian.</p>
-        <p className="fragment"><b style={{ color: C.violet }}>Berimpit</b>: tak hingga penyelesaian.</p>
+        <p className="fragment"><b className="u-c-teal">Berpotongan</b>: tepat satu penyelesaian.</p>
+        <p className="fragment"><b className="u-c-red">Sejajar</b>: tidak ada penyelesaian.</p>
+        <p className="fragment"><b className="u-c-violet">Berimpit</b>: tak hingga penyelesaian.</p>
       </>}
       stage={<>
         <SimBoard bbox={SQ} params={mp(s)} build={buildSys} maxH={300} />
@@ -307,7 +307,7 @@ function KindSlide() {
           <Range label={tex(String.raw`c_2`)} value={l2[2]} min={-12} max={12} onChange={set(2)} color={C.orange} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.blue }}>{eq(L1)}</span> · <span style={{ color: C.orange }}>{eq(l2)}</span><br />
+          <span className="u-c-blue">{eq(L1)}</span> · <span className="u-c-orange">{eq(l2)}</span><br />
           <span style={{ color: kd.c }}>garis {kd.t}: {kd.s}</span>
         </div>
       </>}
@@ -330,8 +330,8 @@ function GraphSlide() {
       title="Gambar, lalu baca titik potongnya"
       copy={<>
         <p>Cari <b>dua titik potong sumbu</b> tiap garis, lalu hubungkan.</p>
-        <p className="fragment">Garis pertama <b style={{ color: C.blue }}>biru</b>: titik potong sumbunya muncul.</p>
-        <p className="fragment">Garis kedua <b style={{ color: C.orange }}>oranye</b>.</p>
+        <p className="fragment">Garis pertama <b className="u-c-blue">biru</b>: titik potong sumbunya muncul.</p>
+        <p className="fragment">Garis kedua <b className="u-c-orange">oranye</b>.</p>
         <p className="fragment">Titik potongnya adalah penyelesaian. <b>Periksa</b> di kedua persamaan.</p>
         <p className="ds-muted">Kurang teliti bila titik potong bukan bilangan bulat.</p>
       </>}
@@ -339,8 +339,8 @@ function GraphSlide() {
         <SimBoard bbox={SQ} params={mp(s, { show: Math.min(2, step), pt: step >= 3, icpt: step >= 1 })} build={buildSys} maxH={320} />
         <Chips value={gi} onPick={setGi} items={GS.map((_, i) => ({ v: i, label: `Contoh ${i + 1}` }))} />
         <div className="ds-read">
-          {step >= 1 && <><span style={{ color: C.blue }}>{eq(s[0])}: {icp(s[0])}</span><br /></>}
-          {step >= 2 && <><span style={{ color: C.orange }}>{eq(s[1])}: {icp(s[1])}</span><br /></>}
+          {step >= 1 && <><span className="u-c-blue">{eq(s[0])}: {icp(s[0])}</span><br /></>}
+          {step >= 2 && <><span className="u-c-orange">{eq(s[1])}: {icp(s[1])}</span><br /></>}
           {step >= 3 && <span className="ds-ok">(x, y) = ({n(r.x)}, {n(r.y)}) · cek: {n(s[0][0] * r.x + s[0][1] * r.y)} = {n(s[0][2])} ✓ dan {n(s[1][0] * r.x + s[1][1] * r.y)} = {n(s[1][2])} ✓</span>}
           {step < 1 && "Tekan → untuk mulai menggambar."}
         </div>
@@ -422,7 +422,7 @@ function MachineSlide() {
       eyebrow="05 · SPLDV · Mesin eliminasi"
       title="Gabungkan persamaan sesuka hati"
       copy={<>
-        <p>Garis <b style={{ color: C.violet }}>ungu</b> adalah <b>m × (persamaan 1) + n × (persamaan 2)</b>.</p>
+        <p>Garis <b className="u-c-violet">ungu</b> adalah <b>m × (persamaan 1) + n × (persamaan 2)</b>.</p>
         <p>Geser m dan n. Ungu selalu melalui titik potong biru dan oranye.</p>
         <p className="fragment">Pilih m = 2, n = 3: koefisien y menjadi 0, ungu <b>tegak</b>.</p>
         <p className="fragment">Pilih m = 3, n = −5: koefisien x menjadi 0, ungu <b>mendatar</b>.</p>
@@ -434,8 +434,8 @@ function MachineSlide() {
           <Range label={tex("n")} value={q} min={-6} max={6} onChange={setQ} color={C.orange} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.blue }}>{eq(E1)}</span> · <span style={{ color: C.orange }}>{eq(E2)}</span><br />
-          <span style={{ color: C.violet }}>{n(A)}x + {n(Bc)}y = {n(Cc)}</span> · {msg}
+          <span className="u-c-blue">{eq(E1)}</span> · <span className="u-c-orange">{eq(E2)}</span><br />
+          <span className="u-c-violet">{n(A)}x + {n(Bc)}y = {n(Cc)}</span> · {msg}
         </div>
       </>}
     />
@@ -478,9 +478,9 @@ function ParamSlide() {
       title="Membaca jenis penyelesaian dari angka"
       copy={<>
         <p>Tanpa menggambar, bandingkan perbandingan koefisien:</p>
-        <p className="fragment"><b style={{ color: C.teal }}>Satu</b>: {tex(String.raw`\tfrac{a_1}{a_2}\neq\tfrac{b_1}{b_2}`)}</p>
-        <p className="fragment"><b style={{ color: C.red }}>Nol</b>: {tex(String.raw`\tfrac{a_1}{a_2}=\tfrac{b_1}{b_2}\neq\tfrac{c_1}{c_2}`)}</p>
-        <p className="fragment"><b style={{ color: C.violet }}>Tak hingga</b>: {tex(String.raw`\tfrac{a_1}{a_2}=\tfrac{b_1}{b_2}=\tfrac{c_1}{c_2}`)}</p>
+        <p className="fragment"><b className="u-c-teal">Satu</b>: {tex(String.raw`\tfrac{a_1}{a_2}\neq\tfrac{b_1}{b_2}`)}</p>
+        <p className="fragment"><b className="u-c-red">Nol</b>: {tex(String.raw`\tfrac{a_1}{a_2}=\tfrac{b_1}{b_2}\neq\tfrac{c_1}{c_2}`)}</p>
+        <p className="fragment"><b className="u-c-violet">Tak hingga</b>: {tex(String.raw`\tfrac{a_1}{a_2}=\tfrac{b_1}{b_2}=\tfrac{c_1}{c_2}`)}</p>
         <p className="ds-muted">Geser k. Di nilai k berapa jenisnya berubah?</p>
       </>}
       stage={<>
@@ -659,7 +659,7 @@ function ClassifySlide() {
         <p className="ds-muted">Soal {(idx % CLS.length) + 1} dari {CLS.length}</p>
       </>}
       stage={<>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>{tex(cases(eq(s[0]), eq(s[1])))}</div>
+        <div className="ds-read ds-math u-center">{tex(cases(eq(s[0]), eq(s[1])))}</div>
         <Chips
           value={pick ?? ""} onPick={(v) => { if (pick === null) setPick(v); }}
           items={[{ v: "satu", label: "Berpotongan" }, { v: "nol", label: "Sejajar" }, { v: "banyak", label: "Berimpit" }]}

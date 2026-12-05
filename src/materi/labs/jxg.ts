@@ -33,7 +33,7 @@ export function addGridAxes(board: SimBoard, names: { x?: string; y?: string } =
     minorTicks: 1,
     majorHeight: 6,
     drawLabels: true,
-    label: { fontSize: 10, strokeColor: "#5e5d59" },
+    label: { fontSize: 12, strokeColor: "#5e5d59" },
   };
   board.create(
     "axis",

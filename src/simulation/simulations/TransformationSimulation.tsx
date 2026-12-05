@@ -15,6 +15,7 @@ import { SimulationShell } from "../common/components/SimulationShell";
 import { clamp, formatText, texNumber } from "../common/utils/simUtils";
 import { useJsxBoard, type BoundingBox, type SimBoard } from "../common/hooks/useJsxBoard";
 import { useStoredSimulationState } from "../common/hooks/useStoredSimulationState";
+import "./TransformationSimulation.css";
 
 /* Simulasi transformasi geometri: translasi, refleksi, rotasi, dilatasi.
    Beberapa langkah dapat disusun berurutan lalu dianimasikan.
@@ -73,7 +74,7 @@ const colors = {
   image: "#c6613f",
   ghost: "#8f8d85",
   guide: "#7a76a8",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -458,36 +459,6 @@ const isFiniteVec = (p: Vec) => Number.isFinite(p[0]) && Number.isFinite(p[1]);
 
 /* ───────── Gaya pemutar (khusus simulasi ini, tanpa menyentuh simulation.css) ───────── */
 
-const playerStyle: CSSProperties = {
-  position: "absolute",
-  left: 8,
-  right: 60,
-  bottom: 8,
-  zIndex: 2,
-  display: "grid",
-  gap: 2,
-  padding: "4px 8px 4px 6px",
-  borderRadius: "var(--sim-radius)",
-  background: "rgba(255,255,255,0.94)",
-  boxShadow: "var(--sim-shadow)",
-};
-const playerCaptionStyle: CSSProperties = {
-  margin: 0,
-  paddingLeft: 2,
-  overflow: "hidden",
-  color: "var(--sim-muted)",
-  fontSize: 11,
-  textOverflow: "ellipsis",
-  whiteSpace: "nowrap",
-};
-const playerRowStyle: CSSProperties = { display: "flex", alignItems: "center", gap: 8 };
-const speedBtnStyle: CSSProperties = {
-  flex: "0 0 auto",
-  width: "auto",
-  height: 26,
-  margin: 0,
-  padding: "0 8px",
-};
 const badgeStyle = (active: boolean): CSSProperties => ({
   display: "inline-flex",
   flex: "0 0 auto",
@@ -588,11 +559,11 @@ export function TransformationSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -603,7 +574,7 @@ export function TransformationSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -616,7 +587,7 @@ export function TransformationSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -699,12 +670,12 @@ export function TransformationSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: color,
           highlight: false,
           fixed: true,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         },
       ) as unknown as Settable;
 
@@ -865,7 +836,7 @@ export function TransformationSimulation() {
       fixed: true,
       highlight: false,
       showInfobox: false,
-      label: { offset: [8, -14], fontSize: 11, strokeColor: colors.guide },
+      label: { offset: [8, -14], fontSize: 14, strokeColor: colors.guide },
     }) as unknown as Settable;
 
     const vectorEnd = (which: "from" | "to", coord: 0 | 1) => () => {
@@ -1196,6 +1167,7 @@ export function TransformationSimulation() {
   return (
     <SimulationShell
       title="Simulasi transformasi geometri"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -1278,15 +1250,14 @@ export function TransformationSimulation() {
             role="img"
             aria-label="Bidang koordinat interaktif. Seret titik atau bangun biru untuk mengubah posisi awal; bayangan berwarna oranye. Seret area kosong untuk menggeser, cubit atau gulir untuk memperbesar."
           />
-          <div style={playerStyle} role="group" aria-label="Pemutar animasi">
-            <p style={playerCaptionStyle} aria-live="polite">
+          <div className="tf-player" role="group" aria-label="Pemutar animasi">
+            <p className="tf-player__caption" aria-live="polite">
               {caption}
             </p>
-            <div style={playerRowStyle}>
+            <div className="tf-player__row">
               <button
                 type="button"
                 className="sim-fab"
-                style={{ flex: "0 0 auto" }}
                 onClick={togglePlay}
                 disabled={total === 0}
                 aria-label={playing ? "Jeda" : isDone ? "Putar ulang" : "Mainkan"}
@@ -1300,7 +1271,7 @@ export function TransformationSimulation() {
                   <Play size={15} aria-hidden="true" />
                 )}
               </button>
-              <div style={{ flex: "1 1 auto", minWidth: 0 }}>
+              <div className="tf-player__track">
                 <input
                   className="sim-range"
                   type="range"
@@ -1320,8 +1291,7 @@ export function TransformationSimulation() {
               </div>
               <button
                 type="button"
-                className="sim-text-btn"
-                style={speedBtnStyle}
+                className="sim-text-btn tf-player__speed"
                 onClick={cycleSpeed}
                 aria-label={`Kecepatan ${speedText} kali, ketuk untuk mengganti`}
                 title="Kecepatan animasi"
@@ -1333,7 +1303,7 @@ export function TransformationSimulation() {
         </>
       }
       overlay={
-        <p className="sim-overlay" aria-live="polite">
+        <p className="sim-overlay sim-overlay--caption" aria-live="polite">
           {shortCaption}
         </p>
       }
@@ -1375,8 +1345,8 @@ export function TransformationSimulation() {
                 </div>
                 {shape > 1 && (
                   <div
-                    className="sim-seg"
-                    style={{ marginTop: 6 }}
+                    className="sim-seg u-mt-6"
+
                     role="radiogroup"
                     aria-label="Pilih titik"
                   >
@@ -1536,8 +1506,8 @@ export function TransformationSimulation() {
                 {draftType === "reflection" ? (
                   <>
                     <div
-                      className="sim-seg"
-                      style={{ marginTop: 6 }}
+                      className="sim-seg u-mt-6"
+
                       role="radiogroup"
                       aria-label="Garis cermin"
                     >
@@ -1752,19 +1722,19 @@ export function TransformationSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.image }}>Translasi</strong>
             {": setiap titik digeser sejauh vektor yang sama, "}
             <SimMath tex={String.raw`(x',y')=(x+T_x,\ y+T_y)`} />
             {"."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.guide }}>Refleksi</strong>
             {": setiap titik dicerminkan terhadap garis cermin (garis putus-putus ungu). Jarak titik dan bayangannya ke cermin sama besar, misalnya terhadap sumbu x: "}
             <SimMath tex={String.raw`(x,y)\to(x,-y)`} />
             {"."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.image }}>Rotasi</strong>
             {": titik diputar sebesar "}
             <SimMath tex={String.raw`\theta`} />
@@ -1776,7 +1746,7 @@ export function TransformationSimulation() {
             />
             {"."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.image }}>Dilatasi</strong>
             {": jarak ke pusat dikalikan faktor "}
             <SimMath tex="k" />

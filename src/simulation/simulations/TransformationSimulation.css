@@ -1,0 +1,65 @@
+@layer components {
+/* Pemutar animasi simulasi Transformasi. Prefix: tf-player.
+   Pemutar menempel di dasar grafik (bukan melayang di atasnya), jadi tidak
+   menutupi bidang koordinat. Grafik dan tombol zoom naik setinggi pemutar. */
+
+.sim-stage:has(> .tf-player) {
+  /* caption 16px + jarak 4px + padding 2 x 6px = 32px, ditambah tinggi tombol */
+  --tf-player-h: calc(var(--sim-fab) + 32px);
+}
+
+/* Papan memakai aturan standar .sim-board (memenuhi panggung), sama seperti
+   simulasi lain. Pemutar menempel di dasar dan menutup sebagian bawah papan. */
+
+.sim-stage:has(> .tf-player) .sim-fabs {
+  bottom: calc(var(--tf-player-h) + 8px);
+}
+
+.tf-player {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--z-raised);
+  display: grid;
+  gap: 4px;
+  height: var(--tf-player-h);
+  padding: 6px 12px;
+  border-top: 1px solid var(--sim-border);
+  background: var(--color-white);
+}
+
+.tf-player__caption {
+  margin: 0;
+  overflow: hidden;
+  color: var(--sim-muted);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tf-player__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tf-player__row .sim-fab {
+  flex: 0 0 auto;
+}
+
+.tf-player__track {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tf-player .tf-player__speed {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 48px;
+  height: var(--sim-fab);
+  margin: 0;
+  padding: 0 12px;
+}
+}

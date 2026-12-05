@@ -190,7 +190,7 @@ function HistorySlide() {
       stage={
         <table className="ds-table" style={{ fontSize: 17 }}>
           <thead><tr><th>Tahun</th><th>Tokoh</th><th>Sumbangan</th></tr></thead>
-          <tbody>{rows.map(([y, w, t]) => <tr key={y}><th>{y}</th><td style={{ whiteSpace: "nowrap" }}>{w}</td><td>{t}</td></tr>)}</tbody>
+          <tbody>{rows.map(([y, w, t]) => <tr key={y}><th>{y}</th><td className="u-nowrap">{w}</td><td>{t}</td></tr>)}</tbody>
         </table>
       }
     />
@@ -231,7 +231,7 @@ function PowerSlide() {
         <div className="ds-controls ds-controls--one">
           <Range label="pangkat n" value={k} min={0} max={24} onChange={setK} color={C.orange} />
         </div>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`i^{${k}}=i^{${r}}=${val}`)}
           {step >= 2 && <span className="ds-muted"> sisa {k} ÷ 4 = {r}</span>}
         </div>
@@ -263,8 +263,8 @@ function KindSlide() {
       title={<>z = a + bi</>}
       copy={<>
         <p>{tex("a")} disebut <b>bagian real</b>, ditulis {tex(raw`\operatorname{Re}(z)`)}. {tex("b")} disebut <b>bagian imajiner</b>, {tex(raw`\operatorname{Im}(z)`)}.</p>
-        <p className="fragment">Bila <b style={{ color: C.teal }}>b = 0</b>, z real. Jadi {tex(raw`\mathbb{R}\subset\mathbb{C}`)}: setiap bilangan real adalah bilangan kompleks.</p>
-        <p className="fragment">Bila <b style={{ color: C.violet }}>a = 0</b> dan b ≠ 0, z <b>imajiner murni</b>. Catatan: Im(z) adalah <b>b</b>, bukan bi.</p>
+        <p className="fragment">Bila <b className="u-c-teal">b = 0</b>, z real. Jadi {tex(raw`\mathbb{R}\subset\mathbb{C}`)}: setiap bilangan real adalah bilangan kompleks.</p>
+        <p className="fragment">Bila <b className="u-c-violet">a = 0</b> dan b ≠ 0, z <b>imajiner murni</b>. Catatan: Im(z) adalah <b>b</b>, bukan bi.</p>
       </>}
       stage={<>
         <SimBoard bbox={BB} params={{ z: [s.a, s.b] as Z }} build={buildKind} maxH={340} />
@@ -308,7 +308,7 @@ function ArgandSlide() {
       </>}
       stage={<>
         <SimBoard bbox={BB} params={{ ...p, step }} onChange={(x) => setP((s) => ({ ...s, ...x }))} build={buildArg} maxH={380} />
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`z=${cz(z)}`)}
           <span className="ds-muted"> · |z| = {fmt(cabs(z))} · arg = {fmt(argDeg(z), 1)}°</span>
         </div>
@@ -346,7 +346,7 @@ function ConjugateSlide() {
       </>}
       stage={<>
         <SimBoard bbox={BB} params={{ ...p, step }} onChange={(x) => setP((s) => ({ ...s, ...x }))} build={buildConj} maxH={340} />
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(raw`z+\bar z=${nt(2 * a)}\qquad z\cdot\bar z=${nt(a * a + bb * bb)}=|z|^2`)}
         </div>
       </>}
@@ -391,7 +391,7 @@ function SumSlide() {
         <SimBoard bbox={BB} params={{ ...p, step }} onChange={(x) => setP((s) => ({ ...s, ...x }))} build={buildSum} maxH={340} />
         <Chips value={p.sub ? "-" : "+"} onPick={(v) => setP((s) => ({ ...s, sub: v === "-" }))}
           items={[{ v: "+", label: "z₁ + z₂" }, { v: "-", label: "z₁ − z₂" }]} />
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`(${cz(p.z1)})${p.sub ? "-" : "+"}(${cz(p.z2)})=${cz(R)}`)}
         </div>
       </>}
@@ -441,7 +441,7 @@ function MulSlide() {
           <Range label="c" value={c} min={-4} max={4} onChange={setC} color={C.orange} />
           <Range label="d" value={d} min={-4} max={4} onChange={setD} color={C.orange} />
         </div>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`(${cx(a, b)})(${cx(c, d)})=${cx(re, im)}`)}
         </div>
       </>}
@@ -528,11 +528,11 @@ function RootTrapSlide() {
           <thead><tr><th>Cara</th><th>Penghitungan</th></tr></thead>
           <tbody>
             <tr>
-              <th style={{ color: C.green }}>Benar</th>
+              <th className="u-c-green">Benar</th>
               <td>{tex(raw`\sqrt{-${p}}\cdot\sqrt{-${q}}=(i\sqrt{${p}})(i\sqrt{${q}})=i^2\sqrt{${p * q}}=-${val}`)}</td>
             </tr>
             <tr style={{ opacity: step >= 1 ? 1 : 0.35 }}>
-              <th style={{ color: C.red }}>Keliru</th>
+              <th className="u-c-red">Keliru</th>
               <td>{tex(raw`\sqrt{(-${p})(-${q})}=\sqrt{${p * q}}=+${val}`)}</td>
             </tr>
           </tbody>
@@ -768,7 +768,7 @@ function PolarSlide() {
           <Range label="r" value={r} min={0.5} max={6} step={0.5} onChange={setR} color={C.teal} />
           <Range label="θ" value={th} min={0} max={360} step={15} onChange={setTh} color={C.orange} shown={`${th}°`} />
         </div>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`z=${nt(r)}(\\cos ${th}^\\circ+i\\sin ${th}^\\circ)=${cz(z)}`)}
         </div>
       </>}
@@ -816,7 +816,7 @@ function PolarMulSlide() {
           <Range label="r₂" value={r2} min={0.5} max={2.5} step={0.5} onChange={setR2} color={C.orange} />
           <Range label="θ₂" value={t2} min={0} max={180} step={15} onChange={setT2} color={C.orange} shown={`${t2}°`} />
         </div>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`r=${nt(r1)}\\cdot${nt(r2)}=${nt(r1 * r2)},\\quad \\theta=${t1}^\\circ+${t2}^\\circ=${t1 + t2}^\\circ`)}
         </div>
       </>}
@@ -1005,7 +1005,7 @@ function EulerSlide() {
         <div className="ds-controls ds-controls--one">
           <Range label="θ" value={th} min={0} max={360} step={5} onChange={setTh} color={C.orange} shown={`${th}° = ${fmt(rad(th))} rad`} />
         </div>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`e^{i\\theta}=\\cos\\theta+i\\sin\\theta=${cx(c, s)}`)}
         </div>
       </>}
@@ -1271,7 +1271,7 @@ function SummarySlide() {
       </>}
       stage={
         <table className="ds-table" style={{ fontSize: 16 }}>
-          <tbody>{rows.map(([a, t]) => <tr key={a}><th style={{ whiteSpace: "nowrap" }}>{a}</th><td>{tex(t)}</td></tr>)}</tbody>
+          <tbody>{rows.map(([a, t]) => <tr key={a}><th className="u-nowrap">{a}</th><td>{tex(t)}</td></tr>)}</tbody>
         </table>
       }
     />

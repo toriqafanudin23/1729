@@ -1,0 +1,363 @@
+/* ------------------------------------------------------- Cek poin ------- */
+
+.mt-cp {
+  --stripe: var(--line-strong);
+  position: relative;
+  max-width: var(--read);
+  padding: 16px 20px 18px 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+.mt-cp::before {
+  content: "";
+  position: absolute;
+  inset: -1px auto -1px -1px;
+  width: 5px;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+  background: var(--stripe);
+}
+.mt-cp--ok {
+  --stripe: var(--ok);
+  background: var(--ok-bg);
+  border-color: var(--ok-line);
+}
+.mt-cp--bad {
+  --stripe: var(--bad);
+}
+.mt-cp--seen {
+  --stripe: var(--color-amber);
+  background: var(--warn-bg);
+  border-color: var(--warn-line);
+}
+.mt-cp--challenge {
+  max-width: 100%;
+}
+.mt-cp--challenge:not(.mt-cp--ok):not(.mt-cp--seen) {
+  --stripe: var(--accent);
+}
+.mt-cp__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.mt-cp__tag {
+  font: 600 var(--text-xs)/1.3 var(--sans);
+  color: var(--accent-hover);
+}
+.mt-cp__count {
+  color: var(--mute);
+  font-weight: 500;
+}
+.mt-cp__state {
+  display: grid;
+  place-items: center;
+}
+.mt-cp--ok .mt-cp__state {
+  color: var(--ok);
+}
+.mt-cp--bad .mt-cp__state {
+  color: var(--bad);
+}
+.mt-cp--seen .mt-cp__state {
+  color: var(--color-warn);
+}
+.mt-cp__prompt {
+  font: 400 var(--text-lg)/1.65 var(--serif);
+  color: var(--ink);
+}
+.mt-cp__prompt b {
+  font-weight: 600;
+}
+.mt-cp__body {
+  margin-top: 14px;
+}
+.mt-cp__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.mt-cp__body > .mt-cp__form .mt-cp__row,
+.mt-cp__body .mt-cp__form .mt-cp__row {
+  margin-top: 0;
+}
+.mt-cp__row {
+  align-items: stretch;
+}
+.mt-cp__field {
+  display: flex;
+  flex: 1 1 220px;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 0 14px;
+  background: var(--color-white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  cursor: text;
+  transition: border-color 0.15s ease;
+}
+.mt-cp__field:focus-within {
+  border-color: var(--accent);
+}
+/* Satu-satunya kotak adalah pembungkusnya; input di dalamnya polos.
+   Selektor diperberat agar menang atas `.sp input:focus-visible` (pages.css). */
+.sp .mt-cp__field input,
+.sp .mt-cp__field input:focus,
+.sp .mt-cp__field input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  outline-offset: 0;
+  box-shadow: none;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  font: 500 var(--text-base)/1 var(--mono);
+  color: var(--ink);
+}
+.sp .mt-cp__field input::placeholder {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--soft);
+}
+.mt-cp__field.is-bad {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+.mt-cp__field.is-bad:focus-within {
+  border-color: var(--bad);
+}
+.mt-cp__field.is-ok {
+  border-color: var(--ok);
+  background: var(--color-white);
+}
+.mt-cp__unit {
+  flex: none;
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line-strong);
+  font: 500 var(--text-sm)/1 var(--sans);
+  color: var(--mute);
+  white-space: nowrap;
+}
+.sp .mt-cp__row .mt-btn {
+  min-height: 46px;
+}
+.mt-cp__format {
+  margin-top: 8px;
+  font-size: var(--text-xs);
+  color: var(--mute);
+}
+.mt-cp__keys {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+.sp .mt-key {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--wash);
+  font: 500 var(--text-sm)/1 var(--mono);
+  color: var(--ink);
+  cursor: pointer;
+}
+.sp .mt-key:hover {
+  border-color: var(--ink);
+}
+
+.mt-cp__feedback {
+  min-height: 0;
+}
+.mt-cp__msg {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 12px;
+  font: 500 var(--text-sm)/1.55 var(--sans);
+}
+.mt-cp__msg svg {
+  flex: none;
+  margin-top: 3px;
+}
+.mt-cp__msg--ok {
+  color: var(--ok);
+}
+.mt-cp__msg--bad {
+  color: var(--bad);
+}
+.mt-cp__msg--seen {
+  color: var(--warn);
+}
+.mt-cp__hints {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mt-cp__hints li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--wash);
+  border: 1px solid var(--line);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.mt-cp__hint-no {
+  font: 600 var(--text-xs)/1.3 var(--sans);
+  color: var(--accent-hover);
+}
+.mt-cp__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.mt-cp__explain {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+.mt-cp__explain-title {
+  margin-bottom: 4px;
+  font: 600 var(--text-xs)/1.3 var(--sans);
+  color: var(--ink);
+}
+
+/* Pilihan ganda */
+.mt-choice {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.mt-choice__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.mt-choice__item:hover {
+  border-color: var(--ink);
+}
+.mt-choice__item input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.mt-choice__mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  border: 2px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+.mt-choice__item.is-picked {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.mt-choice__item.is-picked .mt-choice__mark {
+  border-color: var(--accent);
+  background: radial-gradient(circle, var(--accent) 45%, var(--color-white) 50%);
+}
+.mt-choice__item:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.mt-choice__item.is-ok {
+  border-color: var(--ok);
+  background: var(--color-white);
+}
+.mt-choice__item.is-ok .mt-choice__mark {
+  border-color: var(--ok);
+  background: radial-gradient(circle, var(--ok) 45%, var(--color-white) 50%);
+}
+.mt-choice__item.is-bad {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+.mt-choice__text {
+  font: 400 var(--text-base)/1.55 var(--serif);
+  color: var(--ink);
+}
+.mt-choice:disabled .mt-choice__item {
+  cursor: default;
+}
+
+/* Benar / salah */
+.mt-stmts {
+  display: grid;
+  gap: 10px;
+}
+.mt-stmt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+}
+.mt-stmt.is-ok {
+  border-color: var(--ok-line);
+}
+.mt-stmt.is-bad {
+  border-color: var(--bad);
+  background: var(--bad-bg);
+}
+.mt-stmt__text {
+  flex: 1 1 240px;
+  font: 400 var(--text-base)/1.55 var(--serif);
+  color: var(--ink);
+}
+.mt-seg {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+}
+.sp .mt-seg button {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--color-white);
+  font: 500 var(--text-sm)/1 var(--sans);
+  color: var(--text);
+  cursor: pointer;
+}
+.sp .mt-seg button + button {
+  border-left: 1px solid var(--line-strong);
+}
+.sp .mt-seg button.is-on {
+  background: var(--ink);
+  color: var(--color-white);
+}
+.sp .mt-seg button:disabled {
+  cursor: default;
+}

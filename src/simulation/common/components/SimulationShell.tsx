@@ -33,6 +33,8 @@ type SimulationShellProps = {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onHome: () => void;
+  /** Kelas tambahan pada akar simulasi (mis. sim--roomy). */
+  className?: string;
 };
 
 type FullscreenElement = HTMLElement & {
@@ -78,6 +80,7 @@ export function SimulationShell({
   onZoomIn,
   onZoomOut,
   onHome,
+  className,
 }: SimulationShellProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
@@ -225,6 +228,7 @@ export function SimulationShell({
     "sim",
     isFullscreen ? "is-fs" : "",
     panelOpen ? "" : "is-panel-closed",
+    className ?? "",
   ]
     .filter(Boolean)
     .join(" ");

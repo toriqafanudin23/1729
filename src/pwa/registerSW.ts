@@ -16,7 +16,7 @@ function toast(message: string, action?: { label: string; run: () => void }, aut
     "position:fixed", "left:50%", "bottom:max(16px,env(safe-area-inset-bottom))", "transform:translateX(-50%)",
     "z-index:10001", "display:flex", "align-items:center", "gap:12px", "max-width:min(92vw,480px)",
     "padding:10px 14px", "border-radius:12px", "background:#1e293b", "color:#fff",
-    "font:500 14px/1.4 'Hanken Grotesk',system-ui,sans-serif", "box-shadow:0 8px 24px rgba(0,0,0,.25)",
+    "font:500 14px/1.4 'Hanken Grotesk',system-ui,sans-serif",
   ].join(";");
 
   const text = document.createElement("span");

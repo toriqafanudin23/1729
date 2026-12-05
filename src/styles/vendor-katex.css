@@ -1,0 +1,2 @@
+/* KaTeX masuk layer vendor (lihat urutan layer di index.css). */
+@import "katex/dist/katex.min.css" layer(vendor);

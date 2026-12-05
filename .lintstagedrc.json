@@ -1,0 +1,4 @@
+{
+  "*.css": ["prettier --write", "stylelint"],
+  "*.{ts,tsx,js,mjs,json,md}": ["prettier --write"]
+}

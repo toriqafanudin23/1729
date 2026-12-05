@@ -1,0 +1,181 @@
+/* ------------------------------------------------------------ Buttons --- */
+
+.lt .lt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+}
+.lt .lt-btn--solid {
+  background: var(--ink);
+  color: var(--color-white);
+}
+.lt .lt-btn--solid:hover:not(:disabled) {
+  background: var(--color-ink-soft);
+}
+.lt .lt-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.lt .lt-btn--ghost:hover {
+  border-color: var(--ink);
+}
+.lt .lt-btn--sm {
+  height: 36px;
+  padding: 0 16px;
+  font-size: var(--text-sm);
+}
+.lt .lt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lt-btn:focus-visible,
+.lt-input:focus-visible,
+.lt-toc a:focus-visible,
+.lt-expl summary:focus-visible,
+.lt-howto summary:focus-visible,
+.lt-opt input:focus-visible + .lt-opt__key,
+.lt-tf__pick input:focus-visible + .lt-dot {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------- Hero --- */
+
+.lt-hero {
+  padding: clamp(40px, 7vw, 88px) 0 clamp(28px, 4vw, 44px);
+}
+
+.lt-hero h1 {
+  margin: 16px 0 16px;
+  max-width: 16em;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(34px, 5.4vw, 60px);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lt-lead {
+  max-width: 36em;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.6;
+}
+
+.lt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.lt-meta li {
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--ink);
+}
+
+.lt-parts {
+  margin-top: 10px;
+  font-size: var(--text-sm);
+  color: var(--mute);
+  white-space: pre-wrap;
+}
+
+.lt-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.lt-toc a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 16px 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.lt-toc a:hover {
+  border-color: var(--ink);
+  background: var(--wash);
+}
+.lt-toc a span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--color-white);
+}
+
+.lt-howto {
+  max-width: var(--read);
+  margin-top: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--wash);
+}
+.lt-howto summary {
+  padding: 12px 16px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+.lt-howto summary::-webkit-details-marker,
+.lt-expl summary::-webkit-details-marker {
+  display: none;
+}
+.lt-howto summary::after,
+.lt-expl summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin: 0 3px 3px 12px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.18s ease;
+}
+.lt-howto summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.lt-howto[open] summary::after,
+.lt-expl[open] summary::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
+}
+.lt-howto ul {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px 34px;
+  font-size: var(--text-sm);
+  list-style: disc;
+}

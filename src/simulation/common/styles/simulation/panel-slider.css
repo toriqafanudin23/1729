@@ -1,0 +1,248 @@
+/* ───────── Area utama: panel 1 : grafik 2 ───────── */
+
+.sim-main {
+  position: relative;
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  min-height: 0;
+}
+
+.sim.is-panel-closed .sim-main {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sim.is-panel-closed .sim-panel {
+  display: none;
+}
+
+/* ───────── Panel ───────── */
+
+.sim-panel {
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border-right: 1px solid var(--sim-border);
+  background: var(--sim-surface);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.sim-section {
+  padding: 8px 12px 10px;
+}
+
+.sim-section + .sim-section {
+  border-top: 1px solid var(--sim-border);
+}
+
+.sim-section--sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raised);
+  border-bottom: 1px solid var(--sim-border);
+  background: var(--sim-surface);
+}
+
+.sim-section__title {
+  margin: 0 0 6px;
+  color: var(--sim-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+/* ───────── Baris aljabar ───────── */
+
+.sim-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sim-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  border-bottom: 1px solid var(--color-oat);
+}
+
+.sim-row:last-child {
+  border-bottom: 0;
+}
+
+.sim-row__body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 4px 0;
+  overflow: hidden;
+  white-space: normal;
+}
+
+/* Titik warna: terisi = tampil, kosong = disembunyikan */
+.sim-dot {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.sim-dot > span {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--sim-accent);
+  border-radius: var(--sim-radius);
+  background: var(--sim-accent);
+}
+
+.sim-dot[aria-pressed="false"] > span {
+  background: transparent;
+}
+
+.sim-dot--empty {
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ───────── Slider ───────── */
+
+/* Ponsel: satu baris  [label] − ──●── + */
+.sim-slider {
+  display: grid;
+  grid-template-columns: 58px var(--sim-step) minmax(0, 1fr) var(--sim-step);
+  align-items: center;
+  column-gap: 6px;
+}
+
+.sim-slider__label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  overflow: hidden;
+  color: var(--sim-accent);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sim-slider__hint {
+  display: none;
+  color: var(--sim-muted);
+  font-size: var(--text-xs);
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.sim-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--sim-step);
+  height: var(--sim-step);
+  padding: 0;
+  border: 1px solid var(--sim-border);
+  border-radius: var(--sim-radius);
+  background: var(--color-white);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sim-step:hover:not(:disabled) {
+  border-color: var(--sim-primary);
+  background: var(--sim-surface-alt);
+}
+
+.sim-step:active:not(:disabled) {
+  background: var(--sim-primary-soft);
+}
+
+.sim-step:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Area sentuh 28px, tampilan visual hanya 3px */
+.sim-range {
+  --sim-fill: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.sim-range::-webkit-slider-runnable-track {
+  height: var(--sim-track);
+  border-radius: var(--sim-radius);
+  background: linear-gradient(
+    to right,
+    var(--sim-primary) 0,
+    var(--sim-primary) var(--sim-fill),
+    var(--color-line-strong) var(--sim-fill),
+    var(--color-line-strong) 100%
+  );
+}
+
+.sim-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--sim-thumb);
+  height: var(--sim-thumb);
+  margin-top: calc((var(--sim-track) - var(--sim-thumb)) / 2);
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--sim-primary);
+  box-shadow: 0 0 0 1px rgba(48, 48, 46, 0.35);
+}
+
+.sim-range::-moz-range-track {
+  height: var(--sim-track);
+  border-radius: var(--sim-radius);
+  background: var(--color-line-strong);
+}
+
+.sim-range::-moz-range-progress {
+  height: var(--sim-track);
+  border-radius: var(--sim-radius);
+  background: var(--sim-primary);
+}
+
+.sim-range::-moz-range-thumb {
+  width: var(--sim-thumb);
+  height: var(--sim-thumb);
+  border: 2px solid var(--color-white);
+  border-radius: 50%;
+  background: var(--sim-primary);
+  box-shadow: 0 0 0 1px rgba(48, 48, 46, 0.35);
+}
+
+.sim-range:focus-visible {
+  outline: none;
+}
+
+.sim-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 2px var(--sim-primary);
+}
+
+.sim-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 2px var(--sim-primary);
+}
+
+@media (pointer: coarse) {
+  .sim {
+    --sim-step: 30px;
+  }
+}

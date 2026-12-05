@@ -1,9 +1,10 @@
+@layer components {
 /* Gaya khusus simulasi sistem linear. Prefix: sim-lin-
    Kit umum tetap di simulation.css; warna lewat variabel --sim-accent. */
 
 .sim-lin-card {
   padding: 6px 0 8px;
-  border-bottom: 1px solid #f0eee6;
+  border-bottom: 1px solid var(--color-oat);
 }
 .sim-lin-card:last-of-type {
   border-bottom: 0;
@@ -21,11 +22,11 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--sim-accent, #262624);
+  background: var(--sim-accent);
 }
 .sim-lin-title {
   flex: none;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 700;
 }
 .sim-lin-preview {
@@ -48,7 +49,7 @@
   align-self: flex-start;
   height: 28px;
   line-height: 28px;
-  font-size: 13px;
+  font-size: var(--text-xs);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -79,8 +80,8 @@
   padding: 0;
   border: 1px solid var(--sim-border);
   border-radius: var(--sim-radius);
-  background: #fff;
-  font-size: 15px;
+  background: var(--color-white);
+  font-size: var(--text-sm);
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
@@ -91,7 +92,7 @@
 }
 .sim-lin-bump:active {
   background: var(--sim-accent, var(--sim-primary));
-  color: #fff;
+  color: var(--color-white);
 }
 
 .sim-lin-op {
@@ -101,8 +102,8 @@
   padding: 0 2px;
   border: 1px solid var(--sim-border);
   border-radius: var(--sim-radius);
-  background: #fff;
-  font-size: 15px;
+  background: var(--color-white);
+  font-size: var(--text-sm);
   font-weight: 700;
   text-align: center;
   cursor: pointer;
@@ -122,7 +123,7 @@
 .sim-lin-show {
   height: 36px;
   margin-top: 0;
-  font-size: 13px;
+  font-size: var(--text-xs);
 }
 .sim-lin-shows {
   display: grid;
@@ -131,11 +132,11 @@
 .sim-lin-show[aria-pressed="true"] {
   border-color: var(--sim-accent, var(--sim-primary));
   background: var(--sim-accent, var(--sim-primary));
-  color: #fff;
+  color: var(--color-white);
 }
 .sim-lin-show[aria-pressed="true"]:hover {
   background: var(--sim-accent, var(--sim-primary));
-  color: #fff;
+  color: var(--color-white);
 }
 
 .sim-lin-add {
@@ -165,4 +166,5 @@
   .sim-lin-coef--wide {
     width: 68px;
   }
+}
 }

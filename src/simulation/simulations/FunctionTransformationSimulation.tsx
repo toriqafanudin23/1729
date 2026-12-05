@@ -96,7 +96,7 @@ const colors = {
   stretch: "#7a76a8",
   probe: "#c28a00",
   guide: "#8f8d85",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -697,11 +697,11 @@ export function FunctionTransformationSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -712,7 +712,7 @@ export function FunctionTransformationSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -725,7 +725,7 @@ export function FunctionTransformationSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -830,12 +830,12 @@ export function FunctionTransformationSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: tone,
           highlight: false,
           fixed: true,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         },
       );
     const withCoords = (name: string, x: number, y: number) =>
@@ -1057,6 +1057,7 @@ export function FunctionTransformationSimulation() {
   return (
     <SimulationShell
       title="Simulasi transformasi fungsi"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -1306,7 +1307,7 @@ export function FunctionTransformationSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.shift }}>Geser </strong>
             <SimMath tex="h" />
             {" dan "}
@@ -1321,21 +1322,21 @@ export function FunctionTransformationSimulation() {
             <SimMath tex="k" />
             .
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.stretch }}>Regang tegak </strong>
             <SimMath tex="a" />
             {": tinggi grafik dikalikan "}
             <SimMath tex={`|a|=${texNumber(Math.abs(a))}`} />
             {a < 0 ? ", lalu dicerminkan terhadap garis y = k karena a negatif." : "."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.stretch }}>Regang mendatar </strong>
             <SimMath tex="b" />
             {": lebar grafik dikalikan "}
             <SimMath tex={`\\dfrac{1}{|b|}=${texNumber(1 / Math.abs(b))}`} />
             {b < 0 ? ", lalu dicerminkan terhadap garis x = h karena b negatif." : "."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong>Titik yang bersesuaian: </strong>
             <SimMath tex={pointRuleTex(params)} />
             {probeNow ? ` — misalnya P ${fmtPt(probeNow.base)} menjadi P′ ${fmtPt(probeNow.image)}.` : "."}

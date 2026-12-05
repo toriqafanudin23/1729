@@ -50,7 +50,7 @@ const initialView: ViewState = {
     intercept: true,
   },
 };
-const initialBox: BoundingBox = [-10, 10, 10, -10];
+const initialBox: BoundingBox = [-7, 8, 7, -6];
 
 const sliderConfig = [
   { key: "a", min: -5, max: 5, hint: "arah & kelebaran" },
@@ -64,9 +64,9 @@ const colors = {
   c: "#5f7a45",
   curve: "#4a7aa8",
   reference: "#8f8d85",
-  vertex: "#c28a00",
-  root: "#a8392f",
-  grid: "#dedcd1",
+  symmetry: "#6b6a64",
+  point: "#30302e",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -149,8 +149,8 @@ export function QuadraticSimulation() {
 
     const grid = board.create("grid", [], {
       strokeColor: colors.grid,
-      strokeOpacity: 1,
-      strokeWidth: 1,
+      strokeOpacity: 0.8,
+      strokeWidth: 0.8,
       highlight: false,
     }) as unknown as Settable;
 
@@ -162,11 +162,11 @@ export function QuadraticSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -177,7 +177,7 @@ export function QuadraticSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -190,7 +190,7 @@ export function QuadraticSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -213,7 +213,7 @@ export function QuadraticSimulation() {
       {
         straightFirst: true,
         straightLast: true,
-        strokeColor: colors.b,
+        strokeColor: colors.symmetry,
         strokeWidth: 1.2,
         dash: 2,
         highlight: false,
@@ -251,8 +251,8 @@ export function QuadraticSimulation() {
       const label = board.create(
         "text",
         [
-          () => (finite(x()) ? x() + 8 / board.unitX : 0),
-          () => (finite(y()) ? y() + 6 / board.unitY : 0),
+          () => (finite(x()) ? x() + 10 / board.unitX : 0),
+          () => (finite(y()) ? y() + 8 / board.unitY : 0),
           () =>
             finite(x()) && finite(y())
               ? `(${formatText(x())}, ${formatText(y())})`
@@ -261,12 +261,12 @@ export function QuadraticSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: color,
           highlight: false,
           fixed: true,
           cssStyle:
-            "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+            "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
         },
       ) as unknown as Settable;
       return { point, label };
@@ -278,12 +278,12 @@ export function QuadraticSimulation() {
       curve,
       reference,
       symmetry,
-      intercept: marker(() => 0, () => p().c, colors.c, 1),
+      intercept: marker(() => 0, () => p().c, colors.point, 1),
       roots: [
-        marker(rootX(1), () => (finite(rootX(1)()) ? 0 : Number.NaN), colors.root, 0),
-        marker(rootX(-1), () => (finite(rootX(-1)()) ? 0 : Number.NaN), colors.root, 0),
+        marker(rootX(1), () => (finite(rootX(1)()) ? 0 : Number.NaN), colors.point, 0),
+        marker(rootX(-1), () => (finite(rootX(-1)()) ? 0 : Number.NaN), colors.point, 0),
       ],
-      vertex: marker(vertexX, vertexY, colors.vertex, 1),
+      vertex: marker(vertexX, vertexY, colors.point, 1),
     };
     applyView();
   };
@@ -392,6 +392,7 @@ export function QuadraticSimulation() {
   return (
     <SimulationShell
       title="Simulasi fungsi kuadrat"
+      className="sim--roomy"
       onReset={resetParams}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -473,20 +474,28 @@ export function QuadraticSimulation() {
       panel={
         <>
           <SimSection title="Parameter" sticky>
-            <p className="sim-hint">Pilih langkah tombol tambah dan kurangi</p>
-            <div className="sim-seg" role="radiogroup" aria-label="Besar perubahan parameter">
-              {([0.2, 0.5, 1] as const).map((step) => (
-                <button
-                  key={step}
-                  type="button"
-                  role="radio"
-                  className="sim-seg__btn"
-                  aria-checked={parameterStep === step}
-                  onClick={() => setParameterStep(step)}
-                >
-                  ±{step.toLocaleString("en-US")}
-                </button>
-              ))}
+            <div className="sim-step-row">
+              <span className="sim-step-row__label" id="quadratic-step-label">
+                Langkah
+              </span>
+              <div
+                className="sim-seg"
+                role="radiogroup"
+                aria-labelledby="quadratic-step-label"
+              >
+                {([0.2, 0.5, 1] as const).map((step) => (
+                  <button
+                    key={step}
+                    type="button"
+                    role="radio"
+                    className="sim-seg__btn"
+                    aria-checked={parameterStep === step}
+                    onClick={() => setParameterStep(step)}
+                  >
+                    ±{step.toLocaleString("en-US")}
+                  </button>
+                ))}
+              </div>
             </div>
             {sliderConfig.map(({ key, min, max, hint }) => (
               <SimSlider
@@ -525,7 +534,7 @@ export function QuadraticSimulation() {
                 <SimMath tex="g(x)=x^{2}" />
               </SimRow>
               <SimRow
-                color={colors.b}
+                color={colors.symmetry}
                 visible={view.show.symmetry}
                 onToggle={() => toggleShow("symmetry")}
                 toggleLabel="Tampilkan atau sembunyikan sumbu simetri"
@@ -535,7 +544,7 @@ export function QuadraticSimulation() {
                 />
               </SimRow>
               <SimRow
-                color={colors.vertex}
+                color={colors.point}
                 visible={view.show.vertex}
                 onToggle={() => toggleShow("vertex")}
                 toggleLabel="Tampilkan atau sembunyikan titik puncak"
@@ -549,7 +558,7 @@ export function QuadraticSimulation() {
                 />
               </SimRow>
               <SimRow
-                color={colors.root}
+                color={colors.point}
                 visible={view.show.roots}
                 onToggle={() => toggleShow("roots")}
                 toggleLabel="Tampilkan atau sembunyikan titik potong sumbu x"
@@ -557,7 +566,7 @@ export function QuadraticSimulation() {
                 <SimMath tex={rootsTex} />
               </SimRow>
               <SimRow
-                color={colors.c}
+                color={colors.point}
                 visible={view.show.intercept}
                 onToggle={() => toggleShow("intercept")}
                 toggleLabel="Tampilkan atau sembunyikan titik potong sumbu y"
@@ -592,7 +601,7 @@ export function QuadraticSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.a }}>Pengaruh </strong>
             <SimMath tex="a" />
             {": "}
@@ -600,7 +609,7 @@ export function QuadraticSimulation() {
               ? `a ${a > 0 ? "positif" : "negatif"} membuat parabola terbuka ke ${a > 0 ? "atas" : "bawah"}. Karena |a| = ${formatText(Math.abs(a))}, parabola ${widthTex} dibanding y = x².`
               : "a = 0 membuat grafik berupa garis lurus."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.b }}>Pengaruh </strong>
             <SimMath tex="b" />
             {": sumbu simetri berada di "}
@@ -614,7 +623,7 @@ export function QuadraticSimulation() {
             . Mengubah b menggeser puncak ke kiri atau kanan sekaligus ke atas
             atau bawah.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.c }}>Pengaruh </strong>
             <SimMath tex="c" />
             {": grafik selalu memotong sumbu y di "}

@@ -1,0 +1,233 @@
+/* ───────── Panel ───────── */
+
+.br-groups {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.br-group {
+  border-bottom: 1px solid var(--sim-border);
+}
+.br-group:last-child {
+  border-bottom: 0;
+}
+
+.br-group__btn {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  min-height: 40px;
+  padding: 5px 8px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.br-group__btn:hover {
+  background: var(--sim-surface-alt);
+}
+.br-group.is-active .br-group__btn {
+  background: var(--sim-primary-soft);
+}
+.br-group__name {
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+.br-group__hint {
+  color: var(--sim-muted);
+  font-size: var(--text-xs);
+}
+
+.br-group__models {
+  display: grid;
+  gap: 8px;
+  padding: 6px 4px 10px;
+}
+.br-family__name {
+  margin: 0 0 3px 2px;
+  color: var(--sim-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.br-group__models .sim-seg__btn {
+  height: 32px;
+  padding: 0 10px;
+}
+
+.br-counter {
+  margin: 4px 0 0;
+  color: var(--color-accent-strong);
+  font-size: var(--text-xs);
+  font-weight: 700;
+}
+
+.br-text {
+  margin: 0 0 8px;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.br-facts {
+  display: grid;
+  margin: 0 0 6px;
+}
+.br-facts__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+  border-top: 1px dotted var(--sim-border);
+  font-size: var(--text-xs);
+  line-height: 1.4;
+}
+.br-facts dt {
+  color: var(--sim-muted);
+}
+.br-facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.br-formulas {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.br-formulas li {
+  padding: 4px 8px;
+  overflow-x: auto;
+  font-size: var(--text-sm);
+  scrollbar-width: none;
+}
+.br-formulas li::-webkit-scrollbar {
+  display: none;
+}
+
+/* ───────── Layar sentuh: sasaran sentuh lebih besar ───────── */
+
+@media (pointer: coarse) {
+  .br-group__btn {
+    min-height: 46px;
+  }
+  .br-group__models .sim-seg__btn {
+    height: 38px;
+  }
+  .br-tbtn,
+  .br-nav {
+    min-width: 38px;
+  }
+  .br-tbtn {
+    height: 38px;
+  }
+}
+
+/* ───────── Ponsel potret & layar sempit ───────── */
+
+@media (max-width: 560px) {
+  .br-time {
+    display: none;
+  }
+  .br-hint {
+    font-size: var(--text-xs);
+  }
+}
+
+/* ───────── Ponsel lanskap (tinggi sangat pendek) ───────── */
+
+@media (orientation: landscape) and (max-height: 380px) {
+  .br-title__group {
+    display: none;
+  }
+  .br-title {
+    padding: 2px 8px;
+  }
+  .br-title__name {
+    font-size: var(--text-xs);
+  }
+  .br-nav {
+    width: 30px;
+  }
+  .br-transport {
+    min-height: 38px;
+    padding: 2px 8px;
+  }
+  .br-hint--lifted {
+    bottom: 50px;
+  }
+}
+
+/* ───────── Desktop & tablet lanskap ───────── */
+
+@media (min-width: 900px) and (min-height: 541px) {
+  .br-top {
+    top: 12px;
+    left: 12px;
+  }
+  .br-nav {
+    width: 38px;
+  }
+  .br-title {
+    padding: 6px 14px;
+  }
+  .br-title__name {
+    font-size: var(--text-base);
+  }
+  .br-title__count {
+    font-size: var(--text-sm);
+  }
+  .br-transport {
+    right: 64px;
+    bottom: 12px;
+    left: 12px;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  .br-time {
+    min-width: 96px;
+    font-size: var(--text-xs);
+  }
+  .br-hint {
+    bottom: 14px;
+    font-size: var(--text-xs);
+  }
+  .br-hint--lifted {
+    bottom: 68px;
+  }
+  .br-group__btn {
+    padding: 8px 12px;
+  }
+  .br-group__name {
+    font-size: var(--text-sm);
+  }
+  .br-group__hint {
+    font-size: var(--text-xs);
+  }
+  .br-text {
+    font-size: var(--text-xs);
+  }
+  .br-facts__row {
+    font-size: var(--text-xs);
+  }
+  .br-formulas li {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ───────── Layar penuh ───────── */
+
+.sim.is-fs .br-top {
+  top: 12px;
+  left: 12px;
+}
+.sim.is-fs .br-transport {
+  right: 64px;
+  bottom: 12px;
+  left: 12px;
+}

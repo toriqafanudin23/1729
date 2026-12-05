@@ -28,7 +28,7 @@ const Ctl = ({ children, one }: { children: ReactNode; one?: boolean }) => (
 const Read = ({ rows }: { rows: ReactNode[] }) => (
   <div className="ds-read">{rows.map((r, i) => <div key={i}>{r}</div>)}</div>
 );
-const Muted = ({ children }: { children: ReactNode }) => <span style={{ color: C.mute }}>{children}</span>;
+const Muted = ({ children }: { children: ReactNode }) => <span className="u-c-mute">{children}</span>;
 const Chk = ({ ok, children }: { ok: boolean; children: ReactNode }) => (
   <span style={{ color: ok ? C.green : C.red }}>{ok ? "✓" : "✗"} {children}</span>
 );
@@ -916,7 +916,7 @@ function AppliedFunction() {
         <Read rows={[
           <>{qty} lembar</>,
           tex(raw`f(${qty})=500\times${qty}+2.000`),
-          <b style={{ color: C.teal }}>Total biaya: Rp{total.toLocaleString("id-ID")}</b>,
+          <b className="u-c-teal">Total biaya: Rp{total.toLocaleString("id-ID")}</b>,
         ]} />
       </>}
     />

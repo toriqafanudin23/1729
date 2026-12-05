@@ -143,7 +143,7 @@ const colors = {
   d: "#c6613f",
   touch: "#262624",
   guide: "#8f8d85",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -407,11 +407,11 @@ export function TwoCircleTangentSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -422,7 +422,7 @@ export function TwoCircleTangentSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -435,7 +435,7 @@ export function TwoCircleTangentSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -478,7 +478,7 @@ export function TwoCircleTangentSimulation() {
     main.push(circle1, circle2);
 
     const labelStyle =
-      "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;";
+      "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;";
 
     /** Teks di posisi (px = satuan grafik) — kosong bila posisi tidak terhingga. */
     const textAt = (
@@ -498,7 +498,7 @@ export function TwoCircleTangentSimulation() {
         {
           anchorX,
           anchorY: "middle",
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: color,
           highlight: false,
           fixed: true,
@@ -1071,6 +1071,7 @@ export function TwoCircleTangentSimulation() {
   return (
     <SimulationShell
       title="Simulasi dua lingkaran dan garis singgung persekutuan"
+      className="sim--roomy"
       onReset={resetParams}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -1394,7 +1395,7 @@ export function TwoCircleTangentSimulation() {
                   <br />
                   {stepBodies[step - 1].body}
                 </div>
-                <div className="sim-seg" style={{ marginTop: 6 }}>
+                <div className="sim-seg u-mt-6">
                   <button
                     type="button"
                     className="sim-seg__btn"
@@ -1432,7 +1433,7 @@ export function TwoCircleTangentSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.ext }}>Singgung luar</strong>
             {": ada dua garis bila "}
             <SimMath tex="d>|r_{1}-r_{2}|" />
@@ -1442,7 +1443,7 @@ export function TwoCircleTangentSimulation() {
             <SimMath tex="r_{1}=r_{2}" />
             {", kedua garis sejajar dengan garis pusat."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.int }}>Singgung dalam</strong>
             {": ada dua garis bila "}
             <SimMath tex="d>r_{1}+r_{2}" />
@@ -1450,7 +1451,7 @@ export function TwoCircleTangentSimulation() {
             <SimMath tex={String.raw`\ell=\sqrt{d^{2}-(r_{1}+r_{2})^{2}}`} />
             {". Garis ini memotong garis pusat di antara kedua lingkaran."}
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong>Banyak garis singgung persekutuan</strong>
             {": saling lepas 4, bersinggungan luar 3, berpotongan 2, bersinggungan dalam 1, satu di dalam yang lain 0. Saat ini: "}
             {an.ext.length + an.inn.length}

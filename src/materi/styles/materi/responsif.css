@@ -1,0 +1,71 @@
+/* ------------------------------------------------------- Responsif ----- */
+
+@container (min-width: 700px) {
+  .mt-lab__grid {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .mt-lab__panel {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+  .mt-boardbox {
+    max-height: none;
+  }
+}
+
+@media (min-width: 861px) {
+  .mt-how__list li {
+    grid-template-columns: 180px 1fr;
+    align-items: baseline;
+  }
+  .mt-pager__row {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mt-overview__cols {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 861px) {
+  .mt-hero__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+@media (min-width: 1121px) {
+  .mt-mobilebar,
+  .mt-drawer {
+    display: none;
+  }
+  .mt-shell {
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 64px);
+  }
+  .mt-rail {
+    position: sticky;
+    top: calc(var(--nav-h) + 20px);
+    display: block;
+    align-self: start;
+    max-height: calc(100vh - var(--nav-h) - 40px);
+    margin-top: 28px;
+    padding-right: 6px;
+    overflow-y: auto;
+  }
+  .mt-main {
+    padding-top: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mt-p {
+    font-size: var(--text-base);
+  }
+  .mt-cp,
+  .mt-box,
+  .mt-contoh {
+    padding-inline: 16px;
+  }
+  .mt-readout {
+    grid-template-columns: 1fr;
+  }
+}

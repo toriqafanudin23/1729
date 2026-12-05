@@ -1,5 +1,5 @@
 import katex from "katex";
-import "katex/dist/katex.min.css";
+import "../../../styles/vendor-katex.css";
 import { useMemo } from "react";
 
 type SimMathProps = {

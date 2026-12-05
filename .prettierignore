@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+public
+package-lock.json
+*.png
+*.jpg
+*.svg
+*.woff2
+*.txt

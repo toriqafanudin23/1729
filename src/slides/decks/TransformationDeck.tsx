@@ -78,9 +78,9 @@ function MapSlide() {
           <thead><tr><th /><th>Ukuran</th><th>Bentuk</th><th>Arah putar ABC</th></tr></thead>
           <tbody>
             <tr><th>Translasi</th><td>tetap</td><td>sama</td><td>tetap</td></tr>
-            <tr><th>Refleksi</th><td>tetap</td><td>sama</td><td style={{ color: C.red }}>terbalik</td></tr>
+            <tr><th>Refleksi</th><td>tetap</td><td>sama</td><td className="u-c-red">terbalik</td></tr>
             <tr><th>Rotasi</th><td>tetap</td><td>sama</td><td>tetap</td></tr>
-            <tr><th>Dilatasi</th><td style={{ color: C.orange }}>× |k|</td><td>sebangun</td><td>tetap</td></tr>
+            <tr><th>Dilatasi</th><td className="u-c-orange">× |k|</td><td>sebangun</td><td>tetap</td></tr>
           </tbody>
         </table>
       }
@@ -322,7 +322,7 @@ function CompositionSlide() {
       eyebrow="05 · Komposisi"
       title="Urutan itu penting"
       copy={<>
-        <p><b style={{ color: C.orange }}>A₁</b>: putar dulu, lalu geser. <b style={{ color: C.violet }}>A₂</b>: geser dulu, lalu putar.</p>
+        <p><b className="u-c-orange">A₁</b>: putar dulu, lalu geser. <b className="u-c-violet">A₂</b>: geser dulu, lalu putar.</p>
         <p className="fragment">Garis putus-putus abu-abu adalah hasil antara dari tiap urutan.</p>
         <p className="fragment">Hasil akhir berbeda: komposisi transformasi <b>tidak komutatif</b>.</p>
       </>}
@@ -380,7 +380,7 @@ function MatrixSlide() {
       eyebrow="06 · Matriks"
       title="Matriks = ke mana î dan ĵ mendarat"
       copy={<>
-        <p>Kolom pertama matriks adalah tempat mendarat <b style={{ color: C.teal }}>î′</b> (1, 0); kolom kedua adalah <b style={{ color: C.violet }}>ĵ′</b> (0, 1).</p>
+        <p>Kolom pertama matriks adalah tempat mendarat <b className="u-c-teal">î′</b> (1, 0); kolom kedua adalah <b className="u-c-violet">ĵ′</b> (0, 1).</p>
         <p className="fragment">Seret dua titik berwarna. Seluruh bidang ikut berubah, termasuk segitiga biru.</p>
         <p className="fragment">Determinan = faktor luas. Bertanda <b>negatif</b> berarti bangun terbalik (refleksi).</p>
       </>}
@@ -388,7 +388,7 @@ function MatrixSlide() {
         <SimBoard bbox={BB} params={m} onChange={(x) => setM((s) => ({ ...s, ...x }))} build={buildMat} />
         <Chips value="" onPick={(v) => { const q = PRESETS.find((x) => x.label === v)!.m; setM((s) => ({ a: q[0], b: q[1], c: q[2], d: q[3], nonce: s.nonce + 1 })); }}
           items={PRESETS.map((q) => ({ v: q.label, label: q.label }))} />
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(String.raw`M=\begin{bmatrix}${n(m.a)} & ${n(m.b)}\\ ${n(m.c)} & ${n(m.d)}\end{bmatrix},\quad \det M=${n(r2(det))}`)}
         </div>
       </>}

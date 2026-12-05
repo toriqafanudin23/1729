@@ -1,0 +1,52 @@
+/* ==========================================================================
+   1729 — toko bahan ajar
+   Token dan nuansa mengikuti LandingPage.css: slate, serif tenang, mono kecil.
+   ========================================================================== */
+
+.sp {
+  --pad: clamp(20px, 5vw, 40px);
+
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  text-rendering: optimizeLegibility;
+}
+
+.sp a {
+  color: inherit;
+  text-decoration: none;
+}
+.sp h1,
+.sp h2,
+.sp h3,
+.sp p,
+.sp dl,
+.sp dd,
+.sp ul,
+.sp ol {
+  margin: 0;
+  padding: 0;
+}
+.sp ul,
+.sp ol {
+  list-style: none;
+}
+.sp button,
+.sp input {
+  font: inherit;
+}
+
+.sp-wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.sp-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--mute);
+}

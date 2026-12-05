@@ -1,0 +1,167 @@
+/* ------------------------------------------------------------ Buttons --- */
+
+.sp .sp-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
+  font: 500 var(--text-sm)/1 var(--sans);
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.sp .sp-btn--solid {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--color-white);
+}
+.sp .sp-btn--solid:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.sp .sp-btn--ghost {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.sp .sp-btn--ghost:hover {
+  border-color: var(--ink);
+}
+
+.sp a:focus-visible,
+.sp button:focus-visible,
+.sp input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------ Katalog --- */
+
+.sp-catalog {
+  padding: clamp(56px, 8vw, 112px) 0;
+  background: var(--wash);
+  border-block: 1px solid var(--line);
+}
+
+.sp-catalog__lead {
+  margin-top: 16px;
+}
+
+/* Kartu katalog (gaya sama dengan kartu di katalog Slides: .sl-card).
+   Tinggi tiap baris mengikuti kartu terpanjang di baris itu. */
+.sp .sp-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  margin-top: clamp(32px, 5vw, 48px);
+}
+.sp-cards > li {
+  display: flex;
+}
+.sp-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-white);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+.sp .sp-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.sp .sp-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sp-card__thumb {
+  aspect-ratio: 16 / 9;
+  background: var(--wash);
+  border-bottom: 1px solid var(--line);
+}
+.sp-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sp-thumb__glyph {
+  font-family: var(--serif);
+  font-style: italic;
+  fill: var(--soft);
+  transition: fill 0.18s ease;
+}
+.sp-card:hover .sp-thumb__glyph,
+.sp-card:focus-visible .sp-thumb__glyph {
+  fill: var(--accent);
+}
+
+.sp-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 22px;
+}
+.sp-card__meta {
+  display: flex;
+  gap: 14px;
+  font: var(--text-xs) var(--mono);
+  color: var(--soft);
+}
+.sp-card__meta span:nth-child(2) {
+  color: var(--mute);
+}
+.sp-card__title {
+  font: 500 clamp(24px, 2.4vw, 28px) / 1.12 var(--serif);
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.sp-card__summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+.sp-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font: var(--text-xs) var(--mono);
+  color: var(--mute);
+}
+.sp-card__go {
+  font: 600 var(--text-sm) var(--sans);
+  color: var(--accent-hover);
+  transition: transform 0.18s ease;
+}
+.sp-card:hover .sp-card__go {
+  transform: translateX(3px);
+}
+
+/* Label konsep (dipakai di halaman simulasi) */
+.sp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sp-tags li {
+  padding: 3px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  background: var(--wash);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--text);
+}

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   1729 — latihan soal
+   Slate, tenang, mengutamakan fungsi. Token warna sama dengan landing page.
+   Semua kelas berawalan `lt-`; konten soal berada di dalam `.lt-rich`.
+   ========================================================================== */
+
+.lt {
+  /* umpan balik: dibuat tenang, selalu disertai ikon */
+
+  --read: 760px;
+  --pad: clamp(16px, 5vw, 40px);
+  --nav-h: calc(var(--header-h) + 8px);
+  --score-h: 64px;
+
+  font-family: var(--sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  min-height: 100vh;
+  text-rendering: optimizeLegibility;
+}
+
+.lt-loading {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: var(--mute);
+}
+
+.lt a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.lt h1,
+.lt h2,
+.lt h3,
+.lt h4,
+.lt p,
+.lt dl,
+.lt dd,
+.lt ul {
+  margin: 0;
+}
+
+.lt ul {
+  padding: 0;
+  list-style: none;
+}
+
+.lt-wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+
+.lt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.lt-eyebrow {
+  font-family: var(--mono);
+  font-size: var(--text-xs);
+  color: var(--mute);
+}

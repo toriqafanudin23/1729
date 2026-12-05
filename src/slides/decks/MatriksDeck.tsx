@@ -77,7 +77,7 @@ const PRE: [string, M4][] = [
 const Presets = (p: { set: (f: (s: P4) => P4) => void }) => (
   <Chips value="" onPick={(v) => { const q = PRE.find((x) => x[0] === v)![1]; p.set((s) => to(s, q)); }} items={PRE.map((x) => ({ v: x[0], label: x[0] }))} />
 );
-const bigM = (m: P4) => <div className="ds-read ds-math" style={{ textAlign: "center" }}>{tex(raw`M=${m2([m.a, m.b, m.c, m.d])},\quad \det M=${nt(r2(det([m.a, m.b, m.c, m.d])))}`)}</div>;
+const bigM = (m: P4) => <div className="ds-read ds-math u-center">{tex(raw`M=${m2([m.a, m.b, m.c, m.d])},\quad \det M=${nt(r2(det([m.a, m.b, m.c, m.d])))}`)}</div>;
 
 /* ═════════ 0 · Judul: F dibentuk ulang oleh empat matriks ═════════ */
 const NAMED: [string, M4][] = [["rotasi 90°", [0, -1, 1, 0]], ["geser", [1, 1, 0, 1]], ["cermin sumbu y", [-1, 0, 0, 1]], ["skala ×1,5", [1.5, 0, 0, 1.5]]];
@@ -126,7 +126,7 @@ function HistorySlide() {
       stage={
         <table className="ds-table" style={{ fontSize: 17 }}>
           <thead><tr><th>Tahun</th><th>Tokoh</th><th>Sumbangan</th></tr></thead>
-          <tbody>{rows.map(([y, w, t]) => <tr key={y}><th style={{ whiteSpace: "nowrap" }}>{y}</th><td style={{ whiteSpace: "nowrap" }}>{w}</td><td>{t}</td></tr>)}</tbody>
+          <tbody>{rows.map(([y, w, t]) => <tr key={y}><th className="u-nowrap">{y}</th><td className="u-nowrap">{w}</td><td>{t}</td></tr>)}</tbody>
         </table>
       }
     />
@@ -182,7 +182,7 @@ function SumSlide() {
         <p className="fragment">Geser k: pada matriks A di bawah, k negatif ikut membalik tanda semua elemen.</p>
       </>}
       stage={<>
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>{tex(`${m2(A1)}+${m2(B1)}=${m2(S)}`)}</div>
+        <div className="ds-read ds-math u-center">{tex(`${m2(A1)}+${m2(B1)}=${m2(S)}`)}</div>
         <div className="ds-read ds-math" style={{ textAlign: "center", opacity: step >= 1 ? 1 : 0.25 }}>{tex(`${pr(k)}\\cdot${m2(A1)}=${m2(K)}`)}</div>
         <div className="ds-controls ds-controls--one"><Range label="skalar k" value={k} min={-3} max={4} onChange={setK} color={C.orange} /></div>
       </>}
@@ -205,7 +205,7 @@ function MulSlide() {
       eyebrow="03 · Perkalian"
       title="Baris dikali kolom"
       copy={<>
-        <p>Elemen baris i, kolom j pada AB = <b style={{ color: C.orange }}>baris i dari A</b> dikali <b style={{ color: C.blue }}>kolom j dari B</b>, lalu dijumlah.</p>
+        <p>Elemen baris i, kolom j pada AB = <b className="u-c-orange">baris i dari A</b> dikali <b className="u-c-blue">kolom j dari B</b>, lalu dijumlah.</p>
         <p className="fragment">Tekan →: sorotan pindah ke elemen berikutnya. Perhatikan baris dan kolom yang dipakai.</p>
         <p className="fragment">Syarat: <b>kolom A = baris B</b>. Ordonya {tex(raw`(m\times n)(n\times p)=m\times p`)}.</p>
         <p className="fragment">Awas: AB <b>tidak sama</b> dengan BA. Slide komposisi akan menunjukkan sebabnya.</p>
@@ -215,7 +215,7 @@ function MulSlide() {
           {tex(`${mxs(MA, (x) => (x === i ? C.orange : null))}${mxs(MB, (_, y) => (y === j ? C.blue : null))}=${mxs(MC, (x, y) => (x === i && y === j ? C.violet : null))}`)}
         </div>
         <Chips value={sel} onPick={setSel} items={[0, 1, 2, 3].map((v) => ({ v, label: `elemen (${Math.floor(v / 2) + 1}, ${(v % 2) + 1})` }))} />
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`${MA[i][0]}\\cdot${MB[0][j]}+${MA[i][1]}\\cdot${MB[1][j]}=${MC[i][j]}`)}
         </div>
       </>}
@@ -241,7 +241,7 @@ function LinSlide() {
       eyebrow="04 · Matriks sebagai transformasi"
       title="Dua kolom, dua panah"
       copy={<>
-        <p>Kolom pertama matriks adalah tempat mendarat <b style={{ color: C.teal }}>î′</b> (1, 0). Kolom kedua adalah tempat mendarat <b style={{ color: C.violet }}>ĵ′</b> (0, 1).</p>
+        <p>Kolom pertama matriks adalah tempat mendarat <b className="u-c-teal">î′</b> (1, 0). Kolom kedua adalah tempat mendarat <b className="u-c-violet">ĵ′</b> (0, 1).</p>
         <p className="fragment">Seret dua titik berwarna. <b>Seluruh bidang</b> ikut berubah, termasuk huruf F.</p>
         <p className="fragment">Kotak satuan (garis putus-putus) berubah menjadi <b>jajar genjang</b> yang dibentuk î′ dan ĵ′. Titik (x, y) mendarat di {tex(raw`x\hat\imath'+y\hat\jmath'`)}.</p>
       </>}
@@ -281,13 +281,13 @@ function CompSlide() {
       copy={<>
         <p>Perkalian matriks adalah <b>menyusun dua transformasi</b>. Pada AB, F dikenai <b>B lebih dulu</b>, lalu A.</p>
         <p className="fragment">Garis putus-putus abu-abu adalah hasil antara: F setelah dikenai B saja.</p>
-        <p className="fragment">Bayangan <b style={{ color: C.violet }}>BA</b> (ungu) ditambahkan: urutan dibalik, hasil akhir <b>berbeda</b>.</p>
+        <p className="fragment">Bayangan <b className="u-c-violet">BA</b> (ungu) ditambahkan: urutan dibalik, hasil akhir <b>berbeda</b>.</p>
       </>}
       stage={<>
         <SimBoard bbox={BB_L} params={{ A, B: Bk, mid: step >= 1, both: step >= 2 }} build={buildComp} maxH={300} />
         <div className="ds-row"><b>A</b><Chips value={A} onPick={setA} items={items} /></div>
         <div className="ds-row"><b>B</b><Chips value={Bk} onPick={setB} items={items} /></div>
-        <div className={`ds-read ds-math ${step >= 2 && !same ? "ds-bad" : ""}`} style={{ textAlign: "center" }}>
+        <div className={`ds-read ds-math ${step >= 2 && !same ? "ds-bad" : ""} u-center`}>
           {tex(`AB=${m2(AB)}${step >= 2 ? `\\quad BA=${m2(BA)}` : ""}`)}
           {step >= 2 && <div className="ds-muted">{same ? "Kebetulan sama. Coba pasangan lain." : "AB ≠ BA → urutan mengubah hasil"}</div>}
         </div>
@@ -317,13 +317,13 @@ function DetSlide() {
       copy={<>
         <p>Kotak satuan luasnya 1. Setelah ditransformasi, ia menjadi jajar genjang. <b>Luasnya adalah |det|</b>.</p>
         <p className="ds-math">{tex(raw`\det\begin{bmatrix}a&b\\c&d\end{bmatrix}=ad-bc`)}</p>
-        <p className="fragment">Seret î′ dan ĵ′. Bila <b style={{ color: C.red }}>det negatif</b>, bidang terbalik (seperti cermin).</p>
+        <p className="fragment">Seret î′ dan ĵ′. Bila <b className="u-c-red">det negatif</b>, bidang terbalik (seperti cermin).</p>
         <p className="fragment">Bila <b>det = 0</b>, jajar genjang <b>gepeng jadi garis</b>: bidang remuk, informasi hilang. Coba preset “Gepeng”.</p>
       </>}
       stage={<>
         <SimBoard bbox={BB_L} params={{ ...m, step }} onChange={(x) => setM((s) => ({ ...s, ...x }))} build={buildDet} maxH={330} />
         <Presets set={setM} />
-        <div className={`ds-read ds-math ${D === 0 ? "ds-bad" : ""}`} style={{ textAlign: "center" }}>
+        <div className={`ds-read ds-math ${D === 0 ? "ds-bad" : ""} u-center`}>
           {tex(raw`ad-bc=${pr(m.a)}\cdot${pr(m.d)}-${pr(m.b)}\cdot${pr(m.c)}=${nt(r2(D))}`)}
           <div className="ds-muted">{D === 0 ? "gepeng: luas 0" : D < 0 ? "terbalik, luas × " + fmt(-D, 2) : "arah tetap, luas × " + fmt(D, 2)}</div>
         </div>
@@ -353,13 +353,13 @@ function InvSlide() {
       title="Transformasi yang membatalkan"
       copy={<>
         <p>Invers {tex(raw`M^{-1}`)} adalah transformasi yang <b>mengembalikan</b> bidang ke keadaan semula: {tex(raw`M^{-1}M=I`)}.</p>
-        <p className="fragment">Bayangan <b style={{ color: C.green }}>hijau</b>: {tex(raw`M^{-1}`)} menarik î′ kembali ke î, dan ĵ′ kembali ke ĵ.</p>
+        <p className="fragment">Bayangan <b className="u-c-green">hijau</b>: {tex(raw`M^{-1}`)} menarik î′ kembali ke î, dan ĵ′ kembali ke ĵ.</p>
         <p className="fragment">Bila <b>det = 0</b>, bidang sudah gepeng. Tak ada cara mengembalikannya, jadi <b>tak ada invers</b>.</p>
       </>}
       stage={<>
         <SimBoard bbox={BB_L} params={{ ...m, step }} onChange={(x) => setM((s) => ({ ...s, ...x }))} build={buildInv} maxH={320} />
         <Presets set={setM} />
-        <div className={`ds-read ds-math ${D === 0 ? "ds-bad" : ""}`} style={{ textAlign: "center" }}>
+        <div className={`ds-read ds-math ${D === 0 ? "ds-bad" : ""} u-center`}>
           {D === 0
             ? <>det = 0 → <b>M⁻¹ tidak ada</b></>
             : tex(raw`M^{-1}=\dfrac{1}{${nt(r2(D))}}${mxs([[m.d, -m.b], [-m.c, m.a]])}`)}
@@ -393,7 +393,7 @@ function SolveSlide() {
       stage={<>
         <SimBoard bbox={BB_S} params={prm} build={buildSys} maxH={310} />
         <Chips value={k} onPick={setK} items={SYS.map((x) => ({ v: x[0], label: x[0] }))} />
-        <div className="ds-read ds-math" style={{ textAlign: "center" }}>
+        <div className="ds-read ds-math u-center">
           {tex(`${mxs([[a1, b1], [a2, b2]])}\\begin{bmatrix}x\\\\y\\end{bmatrix}=${mxs([[c1], [c2]])}`)}
           <div style={{ opacity: step >= 1 ? 1 : 0.25 }}>
             {D !== 0
@@ -512,8 +512,8 @@ function SarrusSlide() {
       title="Salin dua kolom, tarik diagonal"
       copy={<>
         <p>Salin <b>dua kolom pertama</b> di sisi kanan matriks, lalu cari tiga diagonal turun dan tiga diagonal naik.</p>
-        <p className="fragment">Diagonal turun (<b style={{ color: C.blue }}>biru</b>): kalikan tiap diagonal, <b>jumlahkan</b>.</p>
-        <p className="fragment">Diagonal naik (<b style={{ color: C.red }}>merah</b>): kalikan tiap diagonal, jumlahnya <b>dikurangkan</b>.</p>
+        <p className="fragment">Diagonal turun (<b className="u-c-blue">biru</b>): kalikan tiap diagonal, <b>jumlahkan</b>.</p>
+        <p className="fragment">Diagonal naik (<b className="u-c-red">merah</b>): kalikan tiap diagonal, jumlahnya <b>dikurangkan</b>.</p>
         <p className="fragment">det = biru − merah, sama dengan ekspansi kofaktor. Awas: cara Sarrus <b>hanya untuk 3 × 3</b>.</p>
       </>}
       stage={<>
@@ -592,7 +592,7 @@ function SummarySlide() {
       </>}
       stage={
         <table className="ds-table" style={{ fontSize: 15 }}>
-          <tbody>{rows.map(([a, t]) => <tr key={a}><th style={{ whiteSpace: "nowrap" }}>{a}</th><td>{tex(t)}</td></tr>)}</tbody>
+          <tbody>{rows.map(([a, t]) => <tr key={a}><th className="u-nowrap">{a}</th><td>{tex(t)}</td></tr>)}</tbody>
         </table>
       }
     />

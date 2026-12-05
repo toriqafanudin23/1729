@@ -141,11 +141,11 @@ function ConeSlide() {
       stage={<>
         <SimBoard bbox={BC} params={{ g: gt }} build={buildCone} maxH={320} />
         <Ctl one>
-          <Range label={<>Sudut bidang terhadap sumbu γ <span style={{ color: C.mute }}>(α = 35°)</span></>} value={g} min={5} max={90} step={1} onChange={setG} color={C.orange} shown={`${g}°`} />
+          <Range label={<>Sudut bidang terhadap sumbu γ <span className="u-c-mute">(α = 35°)</span></>} value={g} min={5} max={90} step={1} onChange={setG} color={C.orange} shown={`${g}°`} />
         </Ctl>
         <Read rows={[
           <><b style={{ color: NCOL[kind] }}>{NAMES[kind]}</b> · {tex(raw`e=\dfrac{\cos\gamma}{\cos\alpha}=${nt(e)}`)}</>,
-          <span style={{ color: C.mute }}>Titik ungu: perpotongan bidang dengan garis pelukis.</span>,
+          <span className="u-c-mute">Titik ungu: perpotongan bidang dengan garis pelukis.</span>,
         ]} />
       </>}
     />
@@ -241,7 +241,7 @@ function LineSlide({ kd }: { kd: Kd }) {
           tex(yTxt(m, q)),
           tex(raw`\text{tanda }D:\ ${L.dsym}=${nt(d)}`),
           <b style={{ color: V.col }}>{V.t}</b>,
-          tn === null ? <span style={{ color: C.mute }}>Tidak ada garis singgung dengan gradien ini.</span> : <span style={{ color: C.mute }}>Garis singgung ada untuk gradien ini.</span>,
+          tn === null ? <span className="u-c-mute">Tidak ada garis singgung dengan gradien ini.</span> : <span className="u-c-mute">Garis singgung ada untuk gradien ini.</span>,
         ]} />
       </>}
     />
@@ -366,7 +366,7 @@ function ParabolaDef() {
         </Ctl>
         <Read rows={[
           tex(raw`y^2=4px=${nt(4 * p)}x\qquad F(${nt(p)},0)`),
-          s >= 2 ? tex(raw`PF=${nt(PF)}\ =\ PD=${nt(PD)}`) : <span style={{ color: C.mute }}>Tekan → untuk memunculkan titik P.</span>,
+          s >= 2 ? tex(raw`PF=${nt(PF)}\ =\ PD=${nt(PD)}`) : <span className="u-c-mute">Tekan → untuk memunculkan titik P.</span>,
         ]} />
       </>}
     />
@@ -471,7 +471,7 @@ function EllipseDef() {
         </Ctl>
         <Read rows={[
           tex(raw`c=\sqrt{a^2-b^2}=${nt(c)}\qquad 2a=${nt(2 * a)}`),
-          s >= 2 ? tex(raw`PF_1+PF_2=${nt(d1)}+${nt(d2)}=${nt(d1 + d2)}`) : <span style={{ color: C.mute }}>Tekan → dua kali untuk memunculkan titik P.</span>,
+          s >= 2 ? tex(raw`PF_1+PF_2=${nt(d1)}+${nt(d2)}=${nt(d1 + d2)}`) : <span className="u-c-mute">Tekan → dua kali untuk memunculkan titik P.</span>,
         ]} />
       </>}
     />
@@ -518,7 +518,7 @@ function HyperbolaDef() {
         </Ctl>
         <Read rows={[
           tex(raw`c=\sqrt{a^2+b^2}=${nt(c)}\qquad 2a=${nt(2 * S.a)}`),
-          s >= 2 ? tex(raw`|PF_1-PF_2|=|${nt(d1)}-${nt(d2)}|=${nt(Math.abs(d1 - d2))}`) : <span style={{ color: C.mute }}>Tekan → dua kali untuk memunculkan titik P.</span>,
+          s >= 2 ? tex(raw`|PF_1-PF_2|=|${nt(d1)}-${nt(d2)}|=${nt(Math.abs(d1 - d2))}`) : <span className="u-c-mute">Tekan → dua kali untuk memunculkan titik P.</span>,
         ]} />
       </>}
     />
@@ -641,7 +641,7 @@ function Eccentricity() {
         </Ctl>
         <Read rows={[
           <><b style={{ color: NCOL[kind] }}>{NAMES[kind]}</b> · {tex(raw`e=${nt(et)}`)}</>,
-          ok ? tex(raw`PF=${nt(PF)}\quad PD=${nt(PD)}\quad\dfrac{PF}{PD}=${nt(PF / PD)}`) : <span style={{ color: C.mute }}>{et <= 0.05 ? "Pada e = 0 direktriks berada di tak hingga." : "Geser P untuk melihat perbandingannya."}</span>,
+          ok ? tex(raw`PF=${nt(PF)}\quad PD=${nt(PD)}\quad\dfrac{PF}{PD}=${nt(PF / PD)}`) : <span className="u-c-mute">{et <= 0.05 ? "Pada e = 0 direktriks berada di tak hingga." : "Geser P untuk melihat perbandingannya."}</span>,
         ]} />
       </>}
     />

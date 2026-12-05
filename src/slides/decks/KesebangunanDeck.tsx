@@ -125,7 +125,7 @@ function TriangleSlide() {
     <SceneLab
       eyebrow="Prasyarat · Sifat bangun datar" title="Jumlah sudut segitiga"
       copy={<>
-        <p>Geser <b style={{ color: C.blue }}>∠A</b> dan <b style={{ color: C.orange }}>∠B</b>. Sudut ketiga menyesuaikan diri.</p>
+        <p>Geser <b className="u-c-blue">∠A</b> dan <b className="u-c-orange">∠B</b>. Sudut ketiga menyesuaikan diri.</p>
         <p>Jumlah ketiga sudut selalu <b>180°</b>, apa pun bentuk segitiganya.</p>
         <p className="fragment">Karena itu, bila <b>dua sudut</b> diketahui, sudut ketiga ikut pasti. Ingat ini untuk kesebangunan.</p>
       </>}
@@ -545,7 +545,7 @@ function SsaSlide() {
         const B = sols(s[0]);
         return B.length === 0 ? <span className="ds-bad">a &lt; 3: sisi BC terlalu pendek, tidak ada segitiga.</span>
           : B.length === 1 ? <>Hanya satu segitiga: AB = {n(B[0][0])}.</>
-          : <>Dua segitiga: AB = <b style={{ color: C.orange }}>{n(B[0][0])}</b> atau <b style={{ color: C.violet }}>{n(B[1][0])}</b>.<br /><b className="ds-bad">Unsur sama, segitiga berbeda: tidak kongruen.</b></>;
+          : <>Dua segitiga: AB = <b className="u-c-orange">{n(B[0][0])}</b> atau <b className="u-c-violet">{n(B[1][0])}</b>.<br /><b className="ds-bad">Unsur sama, segitiga berbeda: tidak kongruen.</b></>;
       }}
       maxH={330}
     />
@@ -567,9 +567,9 @@ function ProofRectSlide() {
       eyebrow="02 · Kekongruenan segitiga · Bukti" title="Diagonal membagi dua sama persis"
       intro={<p>Persegi panjang ABCD dengan diagonal AC. Buktikan <b>ΔABC ≅ ΔCDA</b>.</p>}
       lines={[
-        <><b style={{ color: C.blue }}>AB = CD</b> (sisi persegi panjang yang berhadapan)</>,
-        <><b style={{ color: C.orange }}>BC = DA</b> (sisi yang berhadapan)</>,
-        <><b style={{ color: C.violet }}>AC = CA</b> (satu garis yang sama)</>,
+        <><b className="u-c-blue">AB = CD</b> (sisi persegi panjang yang berhadapan)</>,
+        <><b className="u-c-orange">BC = DA</b> (sisi yang berhadapan)</>,
+        <><b className="u-c-violet">AC = CA</b> (satu garis yang sama)</>,
         <>Ketiga pasang sisi sama (SSS), maka <b>ΔABC ≅ ΔCDA</b>. Diagonal membagi persegi panjang menjadi dua bagian yang sama persis.</>,
       ]}
       bbox={BPF} spec={PF_SPEC}
@@ -599,9 +599,9 @@ function ProofMidSlide() {
       eyebrow="02 · Kekongruenan segitiga · Bukti" title="Dua diagonal saling membagi dua"
       intro={<p>Pada ABCD, diagonal AC dan BD berpotongan di O, titik tengah keduanya. Buktikan <b>ΔAOB ≅ ΔCOD</b>.</p>}
       lines={[
-        <><b style={{ color: C.blue }}>AO = CO</b> (O titik tengah AC)</>,
-        <><b style={{ color: C.violet }}>∠AOB = ∠COD</b> (sudut bertolak belakang)</>,
-        <><b style={{ color: C.orange }}>BO = DO</b> (O titik tengah BD)</>,
+        <><b className="u-c-blue">AO = CO</b> (O titik tengah AC)</>,
+        <><b className="u-c-violet">∠AOB = ∠COD</b> (sudut bertolak belakang)</>,
+        <><b className="u-c-orange">BO = DO</b> (O titik tengah BD)</>,
         <>Sisi–sudut–sisi: <b>ΔAOB ≅ ΔCOD</b>. Akibatnya AB = CD dan ∠OAB = ∠OCD.</>,
       ]}
       bbox={BPM} spec={PM_SPEC}
@@ -626,9 +626,9 @@ function HypLegSlide() {
       eyebrow="02 · Kekongruenan segitiga · Siku-siku" title="Sisi miring dan satu sisi"
       intro={<p>Dua segitiga siku-siku (siku-siku di C dan R). Cukup dua sisi yang diketahui:</p>}
       lines={[
-        <><b style={{ color: C.blue }}>AB = PQ = 5</b> (sisi miring)</>,
-        <><b style={{ color: C.orange }}>BC = QR = 3</b> (satu sisi siku-siku)</>,
-        <>Pythagoras: {tex(raw`AC^2=5^2-3^2=16`)}, AC = 4. Demikian pula <b style={{ color: C.violet }}>PR = 4</b>.</>,
+        <><b className="u-c-blue">AB = PQ = 5</b> (sisi miring)</>,
+        <><b className="u-c-orange">BC = QR = 3</b> (satu sisi siku-siku)</>,
+        <>Pythagoras: {tex(raw`AC^2=5^2-3^2=16`)}, AC = 4. Demikian pula <b className="u-c-violet">PR = 4</b>.</>,
         <>Tiga sisi sama (SSS), maka <b>ΔABC ≅ ΔPQR</b>. Inilah aturan <b>sisi miring–sisi</b>.</>,
       ]}
       bbox={BHL} spec={MARK_SPEC}
@@ -725,7 +725,7 @@ function AaSlide() {
     <SceneLab
       eyebrow="04 · Kesebangunan segitiga" title="Dua sudut sudah cukup"
       copy={<>
-        <p>Atur <b style={{ color: C.blue }}>∠A</b> dan <b style={{ color: C.orange }}>∠B</b>, lalu ukuran segitiga kanan dengan <b>k</b>.</p>
+        <p>Atur <b className="u-c-blue">∠A</b> dan <b className="u-c-orange">∠B</b>, lalu ukuran segitiga kanan dengan <b>k</b>.</p>
         <p>Karena jumlah sudut 180°, sudut ketiga ikut sama. Segitiga kanan selalu <b>sebangun</b> dengan yang kiri.</p>
         <p className="ds-muted">Inilah syarat <b>sudut–sudut (AA)</b>.</p>
       </>}
@@ -802,9 +802,9 @@ function SasSimilarSlide() {
       eyebrow="04 · Kesebangunan segitiga" title="Dua sisi sebanding dan sudut apit"
       intro={<p>Bandingkan ΔABC dan ΔPQR.</p>}
       lines={[
-        <><b style={{ color: C.blue }}>AB : PQ</b> = 4 : 6 = 2 : 3</>,
-        <><b style={{ color: C.violet }}>AC : PR</b> = 6 : 9 = 2 : 3 (perbandingan sama)</>,
-        <><b style={{ color: C.teal }}>∠A = ∠P</b> = 50° (sudut yang diapit)</>,
+        <><b className="u-c-blue">AB : PQ</b> = 4 : 6 = 2 : 3</>,
+        <><b className="u-c-violet">AC : PR</b> = 6 : 9 = 2 : 3 (perbandingan sama)</>,
+        <><b className="u-c-teal">∠A = ∠P</b> = 50° (sudut yang diapit)</>,
         <>Maka <b>ΔABC ∼ ΔPQR</b> (sisi–sudut–sisi). Sisi ketiga otomatis sebanding: BC : QR = 2 : 3.</>,
       ]}
       bbox={BSAS} spec={MARK_SPEC}
@@ -870,8 +870,8 @@ function RightTrianglesSlide() {
       intro={<p>ΔABC siku-siku di C. Tarik garis tinggi CD ke sisi miring AB.</p>}
       lines={[
         <><b>ΔABC</b> siku-siku di C, dan CD ⟂ AB.</>,
-        <>ΔACD dan ΔABC: <b style={{ color: C.teal }}>∠A bersama</b>, sama-sama siku-siku, maka <b>ΔACD ∼ ΔABC</b>.</>,
-        <>ΔCBD dan ΔABC: <b style={{ color: C.red }}>∠B bersama</b>, sama-sama siku-siku, maka <b>ΔCBD ∼ ΔABC</b>.</>,
+        <>ΔACD dan ΔABC: <b className="u-c-teal">∠A bersama</b>, sama-sama siku-siku, maka <b>ΔACD ∼ ΔABC</b>.</>,
+        <>ΔCBD dan ΔABC: <b className="u-c-red">∠B bersama</b>, sama-sama siku-siku, maka <b>ΔCBD ∼ ΔABC</b>.</>,
         <>Jadi <b>ΔABC ∼ ΔACD ∼ ΔCBD</b>: tiga segitiga siku-siku dengan bentuk yang sama.</>,
       ]}
       bbox={BRT} spec={RT_SPEC}
@@ -1017,9 +1017,9 @@ function RiverSlide() {
       eyebrow="06 · Penerapan" title="Mengukur lebar sungai"
       intro={<p>Lebar sungai tidak bisa diukur langsung. Gunakan segitiga sebangun.</p>}
       lines={[
-        <>A di tepi sungai, tepat di seberang pohon T (AT ⟂ tepi). Ukur <b style={{ color: C.blue }}>AB = 12 m</b>.</>,
-        <>Lanjutkan ke C: <b style={{ color: C.orange }}>BC = 6 m</b>.</>,
-        <>Dari C berjalan tegak lurus tepi sampai D, tepat saat B, T, D segaris: <b style={{ color: C.violet }}>CD = 5 m</b>.</>,
+        <>A di tepi sungai, tepat di seberang pohon T (AT ⟂ tepi). Ukur <b className="u-c-blue">AB = 12 m</b>.</>,
+        <>Lanjutkan ke C: <b className="u-c-orange">BC = 6 m</b>.</>,
+        <>Dari C berjalan tegak lurus tepi sampai D, tepat saat B, T, D segaris: <b className="u-c-violet">CD = 5 m</b>.</>,
         <>ΔABT ∼ ΔCBD: ∠A = ∠C = 90° dan ∠ABT = ∠CBD (bertolak belakang), jadi sudut–sudut (AA).</>,
         <>{tex(raw`\dfrac{AT}{CD}=\dfrac{AB}{BC}\Rightarrow AT=5\cdot\dfrac{12}{6}=10`)} m</>,
       ]}
@@ -1233,7 +1233,7 @@ function ClosingSlide() {
         <p className="fragment">Pada segitiga siku-siku, garis tinggi melahirkan tiga segitiga sebangun dan tiga rumus.</p>
         <p className="fragment">Dengan bayangan, cermin, atau patok, <b>perbandingan</b> mengukur apa yang tak terjangkau.</p>
       </>}
-      stage={<div className="ds-read ds-math" style={{ maxWidth: 560, display: "grid", gap: 18 }}>
+      stage={<div className="ds-read ds-math u-maxw-560 u-grid u-gap-18">
         {tex(raw`\triangle ABC\cong\triangle PQR:\ \text{SSS, SAS, ASA}`)}
         {tex(raw`\triangle ABC\sim\triangle PQR:\ \dfrac{PQ}{AB}=\dfrac{QR}{BC}=\dfrac{RP}{CA}=k`)}
         {tex(raw`CD^2=AD\cdot DB`)}

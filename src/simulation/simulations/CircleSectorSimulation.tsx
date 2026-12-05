@@ -135,7 +135,7 @@ const colors = {
   inscribed: "#5f7a45",
   line: "#d84315",
   guide: "#8f8d85",
-  grid: "#dedcd1",
+  grid: "#ebe9df",
   axis: "#4d4c48",
 };
 
@@ -446,7 +446,7 @@ function clampRel(rel: number) {
 }
 
 const HALO =
-  "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;";
+  "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;";
 
 /* ───────── Komponen kecil ───────── */
 
@@ -576,11 +576,11 @@ export function CircleSectorSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -588,7 +588,7 @@ export function CircleSectorSimulation() {
         [0, 0],
         [1, 0],
       ],
-      { ...axisStyle, name: "x", label: { position: "rt", offset: [-14, 14], fontSize: 13 }, ticks },
+      { ...axisStyle, name: "x", label: { position: "rt", offset: [-14, 14], fontSize: 15 }, ticks },
     ) as unknown as AxisElement;
     const yAxis = board.create(
       "axis",
@@ -596,7 +596,7 @@ export function CircleSectorSimulation() {
         [0, 0],
         [0, 1],
       ],
-      { ...axisStyle, name: "y", label: { position: "rt", offset: [12, -14], fontSize: 13 }, ticks },
+      { ...axisStyle, name: "y", label: { position: "rt", offset: [12, -14], fontSize: 15 }, ticks },
     ) as unknown as AxisElement;
 
     /** Jarak yang cukup besar untuk menutupi seluruh area terlihat. */
@@ -693,7 +693,7 @@ export function CircleSectorSimulation() {
         {
           anchorX: place.ax,
           anchorY: place.ay,
-          fontSize: 12,
+          fontSize: 14,
           strokeColor: o.color,
           highlight: false,
           fixed: true,
@@ -715,7 +715,7 @@ export function CircleSectorSimulation() {
         "text",
         [() => o.pos()?.[0] ?? 0, () => o.pos()?.[1] ?? 0, () => (o.pos() ? o.text() : "")],
         {
-          fontSize: 13,
+          fontSize: 15,
           strokeColor: o.color,
           offset: o.offset ?? [8, 8],
           highlight: false,
@@ -1103,7 +1103,7 @@ export function CircleSectorSimulation() {
         {
           anchorX: "left",
           anchorY: "bottom",
-          fontSize: 13,
+          fontSize: 15,
           strokeColor: colors.radius,
           highlight: false,
           fixed: true,
@@ -1608,7 +1608,7 @@ export function CircleSectorSimulation() {
                 Di luar
               </button>
             </div>
-            <div className="sim-cir-actions" style={{ marginTop: 6 }}>
+            <div className="sim-cir-actions u-mt-6">
               <button
                 type="button"
                 className="sim-text-btn"
@@ -1969,12 +1969,12 @@ export function CircleSectorSimulation() {
       case "angle":
         return (
           <>
-            <p style={{ margin: 0 }}>
+            <p className="u-m0">
               <strong style={{ color: colors.inscribed }}>Sudut keliling: </strong>
               besarnya setengah sudut pusat yang menghadap busur yang sama,{" "}
               {K(String.raw`\angle ACB=\tfrac{1}{2}\angle AOB`)}.
             </p>
-            <p style={{ margin: 0 }}>
+            <p className="u-m0">
               <strong style={{ color: colors.angle }}>Sama besar: </strong>
               seret C atau D di busur besar. Sudut kelilingnya tidak berubah, dan dua sudut keliling
               yang menghadap busur AB selalu sama besar.
@@ -1983,7 +1983,7 @@ export function CircleSectorSimulation() {
         );
       case "diameter":
         return (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.inscribed }}>Sudut di diameter: </strong>
             diameter adalah busur setengah lingkaran, sudut pusatnya 180°. Sudut keliling yang
             menghadapnya{" "}
@@ -1992,7 +1992,7 @@ export function CircleSectorSimulation() {
         );
       case "area":
         return (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.arc }}>Luas juring: </strong>
             {K(String.raw`L=\dfrac{\theta}{360^{\circ}}\times\pi r^{2}`)}. Luas juring sebanding
             dengan sudut pusatnya: sudut dua kali lebih besar, luasnya dua kali lebih besar.
@@ -2000,7 +2000,7 @@ export function CircleSectorSimulation() {
         );
       case "arc":
         return (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.arc }}>Panjang busur: </strong>
             {K(String.raw`s=\dfrac{\theta}{360^{\circ}}\times 2\pi r`)}. Busur adalah bagian dari
             keliling lingkaran sebesar perbandingan sudut pusatnya terhadap 360°.
@@ -2008,7 +2008,7 @@ export function CircleSectorSimulation() {
         );
       case "line":
         return (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.line }}>Kedudukan garis: </strong>
             bandingkan jarak pusat ke garis <SimMath tex="d" /> dengan jari-jari{" "}
             <SimMath tex="r" />. Bila <SimMath tex="d<r" /> garis memotong, bila{" "}
@@ -2018,7 +2018,7 @@ export function CircleSectorSimulation() {
         );
       default:
         return (
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: colors.radius }}>Bagian lingkaran: </strong>
             pilih satu bagian untuk melihatnya sendiri. Seret titik A dan B di lingkaran untuk
             mengubah tali busur, busur, juring, dan tembereng.
@@ -2032,6 +2032,7 @@ export function CircleSectorSimulation() {
   return (
     <SimulationShell
       title="Simulasi lingkaran"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}

@@ -330,6 +330,7 @@ export function BangunRuangSimulation() {
   return (
     <SimulationShell
       title="Simulasi Bangun Ruang Sisi Datar"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={() => stageRef.current?.zoomBy(ZOOM_STEP)}
       onZoomOut={() => stageRef.current?.zoomBy(1 / ZOOM_STEP)}

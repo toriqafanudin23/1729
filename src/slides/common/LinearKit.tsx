@@ -224,7 +224,7 @@ export function Quiz(p: { eyebrow: string; title: string; items: QItem[] }) {
         <p>{it.q}</p>
         {pick !== null && (
           <p className={right ? "ds-ok" : "ds-bad"} style={{ fontSize: 20 }}>
-            <b>{right ? "✓ Benar." : `✗ Belum tepat. Jawaban: ${LETTER[it.ans]}.`}</b> <span style={{ color: C.ink }}>{it.why}</span>
+            <b>{right ? "✓ Benar." : `✗ Belum tepat. Jawaban: ${LETTER[it.ans]}.`}</b> <span className="u-c-ink">{it.why}</span>
           </p>
         )}
       </>)}

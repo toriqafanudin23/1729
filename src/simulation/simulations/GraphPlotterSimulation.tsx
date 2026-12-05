@@ -398,7 +398,7 @@ export function GraphPlotterSimulation() {
     if (shared?.view) board.setBoundingBox(shared.view, lockRef.current);
 
     const grid = board.create("grid", [], {
-      strokeColor: "#dedcd1",
+      strokeColor: "#ebe9df",
       strokeOpacity: 1,
       strokeWidth: 1,
       highlight: false,
@@ -412,11 +412,11 @@ export function GraphPlotterSimulation() {
     };
     const ticks = {
       insertTicks: true,
-      minTicksDistance: 32,
-      minorTicks: 1,
+      minTicksDistance: 48,
+      minorTicks: 0,
       majorHeight: 6,
       drawLabels: v.axisNumbers,
-      label: { fontSize: 10, strokeColor: "#5e5d59" },
+      label: { fontSize: 14, strokeColor: "#5e5d59" },
     };
     const xAxis = board.create(
       "axis",
@@ -427,7 +427,7 @@ export function GraphPlotterSimulation() {
       {
         ...axisStyle,
         name: "x",
-        label: { position: "rt", offset: [-14, 14], fontSize: 13 },
+        label: { position: "rt", offset: [-14, 14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -440,7 +440,7 @@ export function GraphPlotterSimulation() {
       {
         ...axisStyle,
         name: "y",
-        label: { position: "rt", offset: [12, -14], fontSize: 13 },
+        label: { position: "rt", offset: [12, -14], fontSize: 15 },
         ticks,
       },
     ) as unknown as AxisElement;
@@ -549,13 +549,13 @@ export function GraphPlotterSimulation() {
           {
             anchorX: "left",
             anchorY: "bottom",
-            fontSize: 12,
+            fontSize: 14,
             strokeColor: color,
             highlight: false,
             fixed: true,
             visible: v.pointLabels,
             cssStyle:
-              "font-weight:600;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;",
+              "font-weight:500;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 4px #fff,0 0 6px #fff;",
           },
         ) as unknown as Settable;
         labels.push(label);
@@ -1313,6 +1313,7 @@ export function GraphPlotterSimulation() {
   return (
     <SimulationShell
       title="Penggambar grafik"
+      className="sim--roomy"
       onReset={resetAll}
       onZoomIn={zoomIn}
       onZoomOut={zoomOut}
@@ -1544,7 +1545,7 @@ export function GraphPlotterSimulation() {
               </button>
             )}
 
-            <h3 className="sim-section__title" style={{ marginTop: 8 }}>
+            <h3 className="sim-section__title u-mt-8">
               Sisipkan ke grafik {activeSlot + 1}
             </h3>
             <div className="sim-chips" role="group" aria-label="Sisipkan rumus">
@@ -1891,14 +1892,14 @@ export function GraphPlotterSimulation() {
       }
       notes={
         <>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: INTER_COLOR }}>Titik potong </strong>
             adalah nilai x yang memenuhi{" "}
             <SimMath tex="f_1(x)=f_2(x)" />. Program mencarinya secara numerik
             pada rentang x yang sedang terlihat, jadi geser atau zoom keluar
             untuk menemukan titik di luar layar.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: SLOT_COLORS[0] }}>
               Parameter dan turunan:{" "}
             </strong>
@@ -1906,7 +1907,7 @@ export function GraphPlotterSimulation() {
             f′ untuk melihat bagaimana tanda turunan menentukan fungsi naik atau
             turun, dan f′ = 0 di titik maksimum/minimum.
           </p>
-          <p style={{ margin: 0 }}>
+          <p className="u-m0">
             <strong style={{ color: SLOT_COLORS[1] }}>Asimtot dan lubang: </strong>
             titik tidak ditandai di tempat fungsi tidak terdefinisi, misalnya x =
             0 pada <SimMath tex={String.raw`\dfrac{1}{x}`} /> atau x = π/2 pada

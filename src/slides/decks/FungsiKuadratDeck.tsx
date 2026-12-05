@@ -194,7 +194,7 @@ function LinearVsQuadSlide() {
       eyebrow="Ingat kembali"
       title="Garis lurus atau lengkung?"
       copy={<>
-        <p><b style={{ color: C.orange }}>2x + 1</b> naik <b>tetap 2</b> setiap langkah: grafiknya garis lurus.</p>
+        <p><b className="u-c-orange">2x + 1</b> naik <b>tetap 2</b> setiap langkah: grafiknya garis lurus.</p>
         <p><b>x²</b> turun lalu naik dengan perubahan yang <b>tidak tetap</b>: grafiknya melengkung.</p>
         <p className="ds-muted">Geser x. Batang tebal di tiap kurva adalah kenaikan dari x − 1 ke x.</p>
       </>}
@@ -204,7 +204,7 @@ function LinearVsQuadSlide() {
           <Range label={tex("x")} value={x} min={-3} max={3} step={1} onChange={setX} color={C.ink} shown={n(x)} />
         </div>
         <div className="ds-read">
-          <span style={{ color: C.orange }}>2x+1 = {n(2 * x + 1)} · naik {n(2)} (tetap)</span><br />
+          <span className="u-c-orange">2x+1 = {n(2 * x + 1)} · naik {n(2)} (tetap)</span><br />
           <span>x² = {n(x * x)} · naik {n(2 * x - 1)} (berubah-ubah)</span>
         </div>
       </>}
@@ -247,7 +247,7 @@ function EffectASlide() {
     <Lab
       eyebrow="02 · Pengaruh a" title="Arah dan lebar parabola"
       copy={<>
-        <p>Geser <b style={{ color: C.orange }}>a</b>. Kurva abu-abu putus-putus adalah y = x² sebagai pembanding.</p>
+        <p>Geser <b className="u-c-orange">a</b>. Kurva abu-abu putus-putus adalah y = x² sebagai pembanding.</p>
         <p><b>Tanda a</b>: a positif membuka ke atas (U), a negatif ke bawah (∩).</p>
         <p><b>Besar |a|</b>: makin besar makin sempit, makin kecil makin lebar.</p>
         <p className="ds-muted">Coba a = 0. Apa yang terjadi?</p>
@@ -258,7 +258,7 @@ function EffectASlide() {
         const a = lab(s[0]);
         if (a === 0) return <>a = 0 → <b>garis lurus</b>, bukan fungsi kuadrat.</>;
         const w = Math.abs(a) > 1.001 ? "lebih sempit" : Math.abs(a) < 0.999 ? "lebih lebar" : "sama lebar";
-        return <><b style={{ color: C.orange }}>a = {n(a)}</b> → terbuka ke {a > 0 ? "atas" : "bawah"}, {w} dari y = x².</>;
+        return <><b className="u-c-orange">a = {n(a)}</b> → terbuka ke {a > 0 ? "atas" : "bawah"}, {w} dari y = x².</>;
       }}
     />
   );
@@ -272,8 +272,8 @@ function EffectBCSlide() {
       eyebrow="02 · Pengaruh b dan c" title="Menggeser parabola"
       copy={<>
         <p className="ds-math">{tex(raw`f(x)=x^{2}+bx+c`)}</p>
-        <p><b style={{ color: C.violet }}>c</b> = titik potong sumbu y, yaitu (0, c). Mengubah c menggeser grafik naik-turun.</p>
-        <p><b style={{ color: C.blue }}>b</b> menggeser <b>sumbu simetri</b>: {tex(raw`x=-\dfrac{b}{2a}`)}.</p>
+        <p><b className="u-c-violet">c</b> = titik potong sumbu y, yaitu (0, c). Mengubah c menggeser grafik naik-turun.</p>
+        <p><b className="u-c-blue">b</b> menggeser <b>sumbu simetri</b>: {tex(raw`x=-\dfrac{b}{2a}`)}.</p>
       </>}
       init={[1, -1]} bbox={BBC}
       sl={[{ label: tex("b"), min: -4, max: 4, step: 1, color: C.blue }, { label: tex("c"), min: -3, max: 3, step: 1, color: C.violet }]}
@@ -409,9 +409,9 @@ function DiscSlide() {
       eyebrow="04 · Diskriminan" title="Meramal banyak akar"
       copy={<>
         <p className="ds-math">{tex(raw`D=b^{2}-4ac`)}</p>
-        <p><b style={{ color: C.teal }}>D &gt; 0</b>: dua akar real berbeda.</p>
-        <p><b style={{ color: C.orange }}>D = 0</b>: akar kembar, parabola menyinggung sumbu x.</p>
-        <p><b style={{ color: C.red }}>D &lt; 0</b>: tidak ada akar real.</p>
+        <p><b className="u-c-teal">D &gt; 0</b>: dua akar real berbeda.</p>
+        <p><b className="u-c-orange">D = 0</b>: akar kembar, parabola menyinggung sumbu x.</p>
+        <p><b className="u-c-red">D &lt; 0</b>: tidak ada akar real.</p>
         <p className="ds-muted">Ubah a, b, c sampai ketiga kasus muncul.</p>
       </>}
       init={[1, -2, -3]} bbox={BDI}
@@ -738,7 +738,7 @@ function LineParabolaSlide() {
       copy={<>
         <p>Samakan y garis dan parabola: {tex(raw`x^2=mx+k\ \Rightarrow\ x^2-mx-k=0`)}</p>
         <p className="ds-math">{tex(raw`D=m^2+4k`)}</p>
-        <p><b style={{ color: C.teal }}>D &gt; 0</b>: memotong di dua titik. <b style={{ color: C.orange }}>D = 0</b>: menyinggung. <b style={{ color: C.red }}>D &lt; 0</b>: tidak berpotongan.</p>
+        <p><b className="u-c-teal">D &gt; 0</b>: memotong di dua titik. <b className="u-c-orange">D = 0</b>: menyinggung. <b className="u-c-red">D &lt; 0</b>: tidak berpotongan.</p>
         <p className="ds-muted">Titik merah = titik potong. Garis oranye: y = mx + k.</p>
       </>}
       init={[1, 2]} bbox={BLA}
@@ -829,7 +829,7 @@ function BallSlide() {
         <div className="ds-controls">
           <Range label={tex("t")} value={t} min={0} max={4} step={0.05} color={C.orange} shown={n(t)}
             onChange={(v) => { setPlay(false); tr.current = v; setT(v); }} />
-          <div style={{ alignSelf: "end" }}><Btn onClick={() => { tr.current = 0; setT(0); setPlay(true); }}>Tendang!</Btn></div>
+          <div className="u-self-end"><Btn onClick={() => { tr.current = 0; setT(0); setPlay(true); }}>Tendang!</Btn></div>
         </div>
         <div className="ds-read">t = {n(t)} s → h = {n(h)} m · {state}</div>
       </>}
@@ -996,7 +996,7 @@ function MatchSlide() {
     <Frame
       eyebrow="Latihan · Tantangan 1" title="Cocokkan parabolanya"
       copy={<>
-        <p>Geser a, b, c sehingga kurva <b>hitam</b> menimpa kurva <b style={{ color: C.violet }}>ungu putus-putus</b>.</p>
+        <p>Geser a, b, c sehingga kurva <b>hitam</b> menimpa kurva <b className="u-c-violet">ungu putus-putus</b>.</p>
         <p className="ds-muted">Petunjuk: lihat arah, titik potong sumbu y, dan puncaknya. Tiap soal berbeda.</p>
         <p>Terpecahkan: <b>{got.length}</b></p>
       </>}
@@ -1095,7 +1095,7 @@ function ClosingSlide() {
         <p className="fragment">Puncak memberi <b>nilai maksimum atau minimum</b>, kunci soal cerita.</p>
         <p className="fragment">Kini rumus-rumus itu adalah sesuatu yang pernah Anda <b>gerakkan sendiri</b>.</p>
       </>}
-      stage={<div className="ds-read ds-math" style={{ maxWidth: 560, display: "grid", gap: 18 }}>
+      stage={<div className="ds-read ds-math u-maxw-560 u-grid u-gap-18">
         {tex(raw`f(x)=ax^2+bx+c`)}
         {tex(raw`x_{1,2}=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}`)}
         {tex(raw`\left(x_p,\,y_p\right)=\left(-\dfrac b{2a},\,-\dfrac D{4a}\right)`)}

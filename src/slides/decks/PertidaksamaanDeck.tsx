@@ -85,7 +85,7 @@ function FlipSlide() {
       eyebrow="01 · PtLSV"
       title="Mengapa tanda dibalik?"
       copy={<>
-        <p>Mulai dari <b style={{ color: C.blue }}>1</b> &lt; <b style={{ color: C.orange }}>3</b>. Kalikan keduanya dengan k.</p>
+        <p>Mulai dari <b className="u-c-blue">1</b> &lt; <b className="u-c-orange">3</b>. Kalikan keduanya dengan k.</p>
         <p className="fragment">k positif: urutannya <b>tetap</b>, tanda tetap.</p>
         <p className="fragment">k negatif: garis penghubung <b>bersilangan</b>. Urutannya terbalik, jadi tanda ikut dibalik.</p>
         <p className="fragment">Aturan: kali atau bagi dengan bilangan <b>negatif</b> → balik tanda.</p>
@@ -237,7 +237,7 @@ function RationalSlide() {
       title="Jangan kali silang"
       copy={<>
         <p>Pindahkan semua suku ke satu ruas, samakan penyebut, sehingga bentuknya <b>pecahan di satu sisi dan 0 di sisi lain</b>.</p>
-        <p className="fragment">Cari <b>pembuat nol</b> pembilang dan penyebut. Kurva memotong sumbu-x di pembuat nol pembilang dan <b style={{ color: C.red }}>putus</b> di pembuat nol penyebut.</p>
+        <p className="fragment">Cari <b>pembuat nol</b> pembilang dan penyebut. Kurva memotong sumbu-x di pembuat nol pembilang dan <b className="u-c-red">putus</b> di pembuat nol penyebut.</p>
         <p className="fragment">Periksa tanda tiap interval. Nol penyebut <b>tidak pernah</b> ikut.</p>
         <p className="ds-muted">Kali silang menganggap penyebut positif. Padahal bisa negatif.</p>
       </>}
